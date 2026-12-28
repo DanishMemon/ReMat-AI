@@ -2,7 +2,7 @@
 
 This is the living map of the project: current features, web and AI-service flows, and how the two sides connect. Keep this file accurate whenever the project changes.
 
-Last verified against the codebase: 2026-12-28.
+Last verified against the codebase: 2026-12-28. Search extracts constraints with OpenRouter Particle-1 free and still ranks with MiniLM.
 
 ## What this project is
 
@@ -115,12 +115,14 @@ Authenticated businesses search active listings at `/materials/search?q=...`.
 
 **Flow**
 
-1. User types a natural-language query, for example “surplus cotton fabric”.
+1. User types a natural-language query, for example “two hundred kilos of cotton under four hundred rupees per kilogram”.
 2. Laravel checks AI health. If the service is down, the page shows an error and existing data is left alone.
 3. Laravel backfills missing or stale embeddings for active listings.
 4. The query is sent to `POST /embed`.
 5. PostgreSQL ranks **active** listings by cosine similarity and returns up to `MATCHING_SEARCH_LIMIT` (default 20).
-6. The UI shows the real listing records: quantity, unit, price, city, availability, owning business, and a similarity score.
+6. Laravel sends the same query once to OpenRouter `particle-ai/particle-1:free` using `OPENROUTER_API_KEY`. The model only extracts structured constraints. It does not rank or compare listings.
+7. Laravel validates the JSON and checks hard constraints against listing fields. Preferences stay informational.
+8. The UI shows **Matches meeting requirements** and **Other relevant materials**, both still ordered by semantic similarity. If extraction fails, the page keeps the original semantic list.
 
 Quantity, unit, price, availability, and location are displayed from the listing record. The similarity score ranks text meaning only.
 
@@ -213,6 +215,7 @@ Search and matching rank written text with MiniLM + pgvector. They do not verify
 | Matches | `web/app/Http/Controllers/MaterialMatchController.php` |
 | Match generation | `web/app/Support/MatchGenerator.php` |
 | Search | `web/app/Support/ListingSearch.php` |
+| Search constraint extraction | `web/app/Support/SearchConstraintExtractor.php`, `web/app/Support/SearchConstraintMatcher.php` |
 | Embeddings client | `web/app/Support/EmbeddingClient.php` |
 | Listing embed observer | `web/app/Observers/MaterialListingObserver.php` |
 | Matching config | `web/config/matching.php` |

@@ -9,6 +9,8 @@ use App\Models\BusinessProfile;
 use App\Models\MaterialCategory;
 use App\Models\MaterialListing;
 use App\Support\ListingSearch;
+use App\Support\SearchConstraintExtractor;
+use App\Support\SearchConstraintMatcher;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -79,34 +81,40 @@ class MaterialListingController extends Controller
         ]);
     }
 
-    public function search(MaterialListingSearchRequest $request, ListingSearch $search): Response
-    {
+    public function search(
+        MaterialListingSearchRequest $request,
+        ListingSearch $search,
+        SearchConstraintExtractor $extractor,
+        SearchConstraintMatcher $matcher,
+    ): Response {
         $this->authorize('viewAny', MaterialListing::class);
 
         $query = trim((string) $request->validated('q', ''));
         $results = [];
+        $meetingRequirements = [];
+        $otherRelevant = [];
         $error = null;
+        $extraction = [
+            'status' => 'skipped',
+            'constraints' => [],
+            'message' => null,
+        ];
 
         if ($query !== '') {
             try {
-                $results = $search->search($query, (int) config('matching.search_limit'))->map(fn (MaterialListing $listing) => [
-                    'id' => $listing->id,
-                    'title' => $listing->title,
-                    'material_name' => $listing->material_name,
-                    'description' => $listing->description,
-                    'quantity' => $listing->quantity,
-                    'unit' => $listing->unit,
-                    'price_per_unit' => $listing->price_per_unit,
-                    'currency' => $listing->currency,
-                    'city' => $listing->city,
-                    'country_code' => $listing->country_code,
-                    'available_from' => $listing->available_from?->toDateString(),
-                    'available_until' => $listing->available_until?->toDateString(),
-                    'status' => $listing->status,
-                    'similarity' => $listing->similarity,
-                    'material_category' => $listing->materialCategory,
-                    'business_profile' => $listing->businessProfile,
-                ])->all();
+                $listings = $search->search($query, (int) config('matching.search_limit'));
+                $results = $listings->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing))->all();
+                $extraction = $extractor->extract($query);
+
+                if ($extraction['status'] === 'ok') {
+                    $partition = $matcher->partition($listings, $extraction['constraints']);
+                    $meetingRequirements = $partition['meeting']
+                        ->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing))
+                        ->all();
+                    $otherRelevant = $partition['other']
+                        ->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing))
+                        ->all();
+                }
             } catch (EmbeddingServiceUnavailableException $exception) {
                 $error = $exception->getMessage();
             }
@@ -115,8 +123,11 @@ class MaterialListingController extends Controller
         return Inertia::render('Materials/Search', [
             'query' => $query,
             'results' => $results,
+            'meetingRequirements' => $meetingRequirements,
+            'otherRelevant' => $otherRelevant,
+            'extraction' => $extraction,
             'error' => $error,
-            'disclaimer' => 'Results are ranked by semantic similarity of listing text. Quantity, unit, price, availability, and location are shown from the listing record and are not guaranteed by the similarity score.',
+            'disclaimer' => 'Results stay ranked by semantic similarity. Explicit requirements are checked against the listing record. Listings that do not meet a stated requirement stay visible as other relevant materials.',
         ]);
     }
 
@@ -233,6 +244,32 @@ class MaterialListingController extends Controller
         return MaterialCategory::query()
             ->orderBy('name')
             ->get(['id', 'name', 'parent_id']);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function presentSearchListing(MaterialListing $listing): array
+    {
+        return [
+            'id' => $listing->id,
+            'title' => $listing->title,
+            'material_name' => $listing->material_name,
+            'description' => $listing->description,
+            'quantity' => $listing->quantity,
+            'unit' => $listing->unit,
+            'condition' => $listing->condition,
+            'price_per_unit' => $listing->price_per_unit,
+            'currency' => $listing->currency,
+            'city' => $listing->city,
+            'country_code' => $listing->country_code,
+            'available_from' => $listing->available_from?->toDateString(),
+            'available_until' => $listing->available_until?->toDateString(),
+            'status' => $listing->status,
+            'similarity' => $listing->similarity,
+            'material_category' => $listing->materialCategory,
+            'business_profile' => $listing->businessProfile,
+        ];
     }
 
     /**

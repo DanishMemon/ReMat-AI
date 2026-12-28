@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Support\EmbeddingClient;
 use App\Support\ListingEmbedder;
 use App\Support\MaterialEmbeddingText;
+use Illuminate\Http\Client\ConnectionException;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -23,6 +24,11 @@ class MaterialListingSearchTest extends TestCase
      * @var (\Closure(\Illuminate\Http\Client\Request): mixed)|null
      */
     private $embeddingFake = null;
+
+    /**
+     * @var (\Closure(\Illuminate\Http\Client\Request): mixed)|null
+     */
+    private $openRouterFake = null;
 
     protected function setUp(): void
     {
@@ -256,6 +262,132 @@ class MaterialListingSearchTest extends TestCase
         $this->assertCount(384, $listing->embedding);
     }
 
+    public function test_search_splits_hard_constraints_without_hiding_relevant_listings(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create(['name' => 'Cotton']);
+
+        $enough = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Surplus cotton greige fabric rolls',
+            'material_name' => 'Cotton greige fabric',
+            'quantity' => 250,
+            'unit' => 'kg',
+            'price_per_unit' => 300,
+            'currency' => 'PKR',
+            'city' => 'Karachi',
+            'condition' => 'Good',
+        ]);
+        $short = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Small cotton sample',
+            'material_name' => 'Cotton fabric',
+            'quantity' => 40,
+            'unit' => 'kg',
+            'price_per_unit' => 200,
+            'city' => 'Karachi',
+        ]);
+        $steel = $this->searchListing($sellerProfile->id, MaterialCategory::factory()->create(['name' => 'Steel']), [
+            'title' => 'Stainless steel sheet offcuts',
+            'material_name' => 'Stainless steel offcuts',
+            'quantity' => 500,
+            'unit' => 'kg',
+            'price_per_unit' => 100,
+            'city' => 'Karachi',
+        ]);
+
+        $this->storeVector($enough, $this->axisVector(0));
+        $this->storeVector($short, $this->axisVector(0));
+        $this->storeVector($steel, $this->axisVector(1));
+        $this->mockEmbedding($this->axisVector(0));
+        $this->fakeOpenRouter($this->constraintPayload([
+            'material' => ['value' => 'cotton', 'strength' => 'hard'],
+            'quantity' => ['value' => 200, 'strength' => 'hard'],
+            'unit' => ['value' => 'kg', 'strength' => 'hard'],
+            'max_price' => ['value' => 400, 'strength' => 'hard'],
+            'currency' => ['value' => 'PKR', 'strength' => 'hard'],
+            'price_basis' => ['value' => 'per_unit', 'strength' => 'hard'],
+            'condition' => ['value' => 'Good', 'strength' => 'preference'],
+            'location' => ['value' => 'Karachi', 'strength' => 'hard'],
+        ]));
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => 'two hundred kilos of cotton in Karachi under four hundred rupees per kilogram, preferably good condition']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('extraction.status', 'ok')
+                ->where('extraction.constraints.quantity.value', 200)
+                ->where('extraction.constraints.unit.value', 'kg')
+                ->where('extraction.constraints.max_price.value', 400)
+                ->where('extraction.constraints.condition.strength', 'preference')
+                ->has('results', 3)
+                ->has('meetingRequirements', 1)
+                ->where('meetingRequirements.0.id', $enough->id)
+                ->has('otherRelevant', 2)
+                ->where('otherRelevant', fn ($rows) => collect($rows)->pluck('id')->sort()->values()->all() === collect([$short->id, $steel->id])->sort()->values()->all())
+            );
+
+        $this->assertSame(
+            1,
+            collect(Http::recorded())
+                ->filter(fn (array $pair) => str_contains($pair[0]->url(), 'openrouter.ai'))
+                ->count(),
+        );
+    }
+
+    public function test_search_keeps_semantic_results_when_extraction_fails(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $listing = $this->searchListing($sellerProfile->id, MaterialCategory::factory()->create(), [
+            'title' => 'Surplus cotton rolls',
+            'material_name' => 'Cotton fabric',
+        ]);
+        $this->storeVector($listing, $this->axisVector(0));
+        $this->mockEmbedding($this->axisVector(0));
+        config(['matching.openrouter_api_key' => 'test-key']);
+
+        foreach ([
+            Http::response(['error' => ['message' => 'No free models available']], 503),
+            Http::response(['error' => ['message' => 'Rate limit']], 429),
+            Http::response(['choices' => [['message' => ['content' => 'not json']]]]),
+            Http::failedConnection(),
+        ] as $response) {
+            $this->openRouterFake = fn () => $response;
+
+            $this->actingAs($user)
+                ->get(route('materials.search', ['q' => 'cotton 200kg']))
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->where('extraction.status', 'failed')
+                    ->has('results', 1)
+                    ->where('results.0.id', $listing->id)
+                    ->has('meetingRequirements', 0)
+                    ->has('otherRelevant', 0)
+                );
+        }
+    }
+
+    public function test_search_keeps_semantic_results_when_the_openrouter_key_is_missing(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $listing = $this->searchListing($sellerProfile->id, MaterialCategory::factory()->create(), [
+            'title' => 'Surplus cotton rolls',
+        ]);
+        $this->storeVector($listing, $this->axisVector(0));
+        $this->mockEmbedding($this->axisVector(0));
+        config(['matching.openrouter_api_key' => '']);
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => 'under eighty thousand rupees total']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('extraction.status', 'skipped')
+                ->has('results', 1)
+                ->where('results.0.title', 'Surplus cotton rolls')
+            );
+    }
+
     public function test_embed_client_rejects_unexpected_vector_dimensions(): void
     {
         $this->embeddingFake = fn () => Http::response([
@@ -272,6 +404,12 @@ class MaterialListingSearchTest extends TestCase
     private function fakeEmbeddingService(): void
     {
         Http::fake(function ($request) {
+            if (str_contains($request->url(), 'openrouter.ai')) {
+                return $this->openRouterFake
+                    ? ($this->openRouterFake)($request)
+                    : Http::response(['error' => ['message' => 'unavailable']], 503);
+            }
+
             if ($this->embeddingFake) {
                 return ($this->embeddingFake)($request);
             }
@@ -332,6 +470,60 @@ class MaterialListingSearchTest extends TestCase
             ),
             'embedded_at' => now(),
         ])->saveQuietly();
+    }
+
+    /**
+     * @param  list<float>  $vector
+     */
+    private function mockEmbedding(array $vector): void
+    {
+        $client = \Mockery::mock(EmbeddingClient::class);
+        $client->shouldReceive('health')->andReturn(true);
+        $client->shouldReceive('embed')->andReturn([$vector]);
+        $this->app->instance(EmbeddingClient::class, $client);
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    private function searchListing(int $profileId, MaterialCategory $category, array $attributes): MaterialListing
+    {
+        return MaterialListing::factory()->create([
+            'business_profile_id' => $profileId,
+            'material_category_id' => $category->id,
+            'status' => 'active',
+            ...$attributes,
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $constraints
+     */
+    private function fakeOpenRouter(array $constraints): void
+    {
+        config(['matching.openrouter_api_key' => 'test-key']);
+        $this->openRouterFake = fn () => Http::response([
+            'choices' => [[
+                'message' => [
+                    'content' => json_encode($constraints),
+                ],
+            ]],
+        ]);
+    }
+
+    /**
+     * @param  array<string, array{value: mixed, strength: string}>  $overrides
+     * @return array<string, array{value: mixed, strength: string}>
+     */
+    private function constraintPayload(array $overrides): array
+    {
+        $payload = [];
+
+        foreach (['material', 'quantity', 'unit', 'max_price', 'currency', 'price_basis', 'condition', 'location'] as $field) {
+            $payload[$field] = ['value' => null, 'strength' => 'unknown'];
+        }
+
+        return array_replace($payload, $overrides);
     }
 
     /**

@@ -26,7 +26,12 @@ Authenticated businesses can search active listings at `/materials/search?q=...`
 1. The query is embedded with the same MiniLM model.
 2. Stored listing vectors are ranked by cosine similarity.
 3. Archived, reserved, and completed listings are excluded.
-4. The response returns the actual listing records, including quantity, unit, price, city, and availability.
+4. One OpenRouter `particle-ai/particle-1:free` request extracts explicit constraints such as quantity, unit, price, condition, and location. Laravel validates that JSON. The model does not compare listings.
+5. Laravel checks hard constraints against the listing record. Preferences such as “preferably cheaper” do not remove listings.
+6. The page shows **Matches meeting requirements** and **Other relevant materials**. Both sections keep semantic ranking. Relevant listings stay visible when a constraint differs or is unknown.
+7. If OpenRouter is unavailable, rate-limited, or returns invalid JSON, search falls back to the semantic ranking only.
+
+The OpenRouter key is read from `OPENROUTER_API_KEY`. Quantity, unit, price, availability, and location still come from the listing record.
 
 ## Matching
 
