@@ -1,0 +1,5 @@
+# Agent instruction and editor-assistant files
+AGENTS.md
+CLAUDE.md
+.cursor/
+.codex/
