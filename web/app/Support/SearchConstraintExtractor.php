@@ -42,7 +42,7 @@ class SearchConstraintExtractor
             ];
         }
 
-        $apiKey = trim((string) config('matching.openrouter_api_key'));
+        $apiKey = trim((string) config('matching.gemini_api_key'));
 
         if ($apiKey === '') {
             return [
@@ -52,55 +52,89 @@ class SearchConstraintExtractor
             ];
         }
 
-        try {
-            $response = Http::timeout((int) config('matching.openrouter_timeout'))
-                ->acceptJson()
-                ->withToken($apiKey)
-                ->post((string) config('matching.openrouter_url'), [
-                    'model' => (string) config('matching.openrouter_model'),
-                    'temperature' => 0,
-                    'max_tokens' => 280,
-                    'reasoning' => ['effort' => 'none'],
-                    'response_format' => ['type' => 'json_object'],
-                    'messages' => [
-                        [
-                            'role' => 'system',
-                            'content' => $this->instructions(),
+        $model = (string) config('matching.gemini_model');
+        $url = rtrim((string) config('matching.gemini_url'), '/').'/models/'.$model.':generateContent';
+
+        $response = null;
+        $connectionError = null;
+
+        for ($attempt = 1; $attempt <= 3; $attempt++) {
+            try {
+                $response = Http::timeout((int) config('matching.gemini_timeout'))
+                    ->acceptJson()
+                    ->withHeaders(['x-goog-api-key' => $apiKey])
+                    ->post($url, [
+                        'systemInstruction' => [
+                            'parts' => [
+                                ['text' => $this->instructions()],
+                            ],
                         ],
-                        [
-                            'role' => 'user',
-                            'content' => $query,
+                        'contents' => [
+                            [
+                                'role' => 'user',
+                                'parts' => [
+                                    ['text' => $query],
+                                ],
+                            ],
                         ],
-                    ],
-                ]);
-        } catch (ConnectionException $exception) {
-            Log::warning('OpenRouter constraint extraction failed.', [
+                        'generationConfig' => [
+                            'maxOutputTokens' => 512,
+                            'responseMimeType' => 'application/json',
+                            'responseSchema' => $this->responseSchema(),
+                            'thinkingConfig' => [
+                                'thinkingLevel' => 'MINIMAL',
+                            ],
+                        ],
+                    ]);
+                $connectionError = null;
+            } catch (ConnectionException $exception) {
+                $connectionError = $exception;
+                $response = null;
+            }
+
+            if ($response?->successful() && ! $response->json('error')) {
+                break;
+            }
+
+            $retryable = $connectionError !== null
+                || in_array($response?->status(), [429, 500, 502, 503, 504], true);
+
+            if (! $retryable || $attempt === 3) {
+                break;
+            }
+
+            usleep(250000 * $attempt);
+        }
+
+        if ($connectionError !== null) {
+            Log::warning('Gemini constraint extraction failed.', [
                 'reason' => 'timeout_or_connection',
-                'message' => $exception->getMessage(),
+                'message' => $connectionError->getMessage(),
             ]);
 
             return $this->failed();
         }
 
-        if ($response->status() === 429) {
-            Log::warning('OpenRouter constraint extraction was rate limited.');
+        if ($response?->status() === 429) {
+            Log::warning('Gemini constraint extraction was rate limited.');
 
             return $this->failed();
         }
 
-        if (! $response->successful() || $response->json('error')) {
-            Log::warning('OpenRouter constraint extraction returned an error.', [
-                'status' => $response->status(),
+        if (! $response?->successful() || $response->json('error')) {
+            Log::warning('Gemini constraint extraction returned an error.', [
+                'status' => $response?->status(),
+                'message' => $response?->json('error.message'),
             ]);
 
             return $this->failed();
         }
 
-        $content = $this->messageContent($response->json('choices.0.message.content'));
+        $content = $this->messageContent($response->json('candidates.0.content.parts'));
         $decoded = $this->decodeJson($content);
 
         if (! is_array($decoded)) {
-            Log::warning('OpenRouter constraint extraction returned invalid JSON.');
+            Log::warning('Gemini constraint extraction returned invalid JSON.');
 
             return $this->failed();
         }
@@ -150,7 +184,37 @@ class SearchConstraintExtractor
 
     private function instructions(): string
     {
-        return 'Extract search constraints as compact JSON. Keys: material, quantity, unit, max_price, currency, price_basis, condition, location. Each value is {"value":null,"strength":"unknown"}. Set strength to hard only when the query requires it, or preference for words such as preferably or ideally. Convert number words to numbers. Use units kg, g, ton, lb, m, m2, m3, liter, piece, roll, sheet, bag. price_basis is per_unit or total only when stated. currency is an ISO code only when stated, including rupees as PKR. Do not invent missing values. If ambiguous, use unknown and null.';
+        return 'Extract search constraints as one JSON object, not an array. Keys: material, quantity, unit, max_price, currency, price_basis, condition, location. Each value is {"value":null,"strength":"unknown"}. Set strength to hard only when the query requires it, or preference for words such as preferably or ideally. Convert number words to numbers. Use units kg, g, ton, lb, m, m2, m3, liter, piece, roll, sheet, bag. If a price is stated and the query does not say total, set price_basis to per_unit. Set price_basis to total only when the query says total. currency is an ISO code only when stated, including rupees as PKR. Do not invent missing quantities, prices, units, or locations. If a field is absent, use unknown and null.';
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function responseSchema(): array
+    {
+        $field = [
+            'type' => 'OBJECT',
+            'properties' => [
+                'value' => ['nullable' => true],
+                'strength' => [
+                    'type' => 'STRING',
+                    'enum' => ['hard', 'preference', 'unknown'],
+                ],
+            ],
+            'required' => ['value', 'strength'],
+        ];
+
+        $properties = [];
+
+        foreach (self::FIELDS as $name) {
+            $properties[$name] = $field;
+        }
+
+        return [
+            'type' => 'OBJECT',
+            'properties' => $properties,
+            'required' => self::FIELDS,
+        ];
     }
 
     /**
@@ -197,7 +261,7 @@ class SearchConstraintExtractor
         foreach ($content as $part) {
             if (is_string($part)) {
                 $parts[] = $part;
-            } elseif (is_array($part) && is_string($part['text'] ?? null)) {
+            } elseif (is_array($part) && ($part['thought'] ?? false) !== true && is_string($part['text'] ?? null)) {
                 $parts[] = $part['text'];
             }
         }
@@ -214,7 +278,15 @@ class SearchConstraintExtractor
         $content = preg_replace('/^```(?:json)?\s*|\s*```$/', '', $content) ?? $content;
         $decoded = json_decode(trim($content), true);
 
-        return is_array($decoded) ? $decoded : null;
+        if (! is_array($decoded)) {
+            return null;
+        }
+
+        if (array_is_list($decoded) && isset($decoded[0]) && is_array($decoded[0]) && ! array_is_list($decoded[0])) {
+            $decoded = $decoded[0];
+        }
+
+        return array_is_list($decoded) ? null : $decoded;
     }
 
     private function normalizeValue(string $field, mixed $value): mixed

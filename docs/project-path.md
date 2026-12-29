@@ -2,7 +2,7 @@
 
 This is the living map of the project: current features, web and AI-service flows, and how the two sides connect. Keep this file accurate whenever the project changes.
 
-Last verified against the codebase: 2026-12-28. Search extracts constraints with OpenRouter Particle-1 free and still ranks with MiniLM.
+Last verified against the codebase: 2026-12-28. Search result cards show two per row and include View Business, WhatsApp, and Email actions.
 
 ## What this project is
 
@@ -29,7 +29,11 @@ Laravel talks to the AI service through `App\Support\EmbeddingClient`, using `co
 - `MATCHING_EMBEDDING_MODEL` default `sentence-transformers/all-MiniLM-L6-v2`
 - `MATCHING_EMBEDDING_DIMENSIONS` default `384`
 - `MATCHING_MIN_SIMILARITY` default `0.45`
-- `MATCHING_SEARCH_LIMIT` default `20`
+- `MATCHING_SEARCH_LIMIT` default `100`
+- `MATCHING_SEARCH_OTHER_MIN_SIMILARITY` default `0.25`
+- `GEMINI_API_KEY` for search constraint extraction
+- `GEMINI_MODEL` default `gemini-3.5-flash-lite`
+- `GEMINI_TIMEOUT` default `20`
 
 Laravel currently calls `GET /health` and `POST /embed`. Search and matching ranking happen in PostgreSQL after vectors are stored.
 
@@ -61,7 +65,7 @@ Health check: `GET http://127.0.0.1:8001/health`
 3. Standard Breeze flows cover login, logout, password reset, email verification, and profile edit/password/delete.
 4. The dashboard requires `auth` + `verified`. Marketplace pages also require a complete business profile (`business_name` and `city`). Incomplete profiles are redirected to `/business-profile`.
 
-**Business profile** (`/business-profile`): name, type, description, phone, address, and a Pakistani city. This is the gate for listings, requirements, search, and matches.
+**Business profile** (`/business-profile`): name, type, description, phone, address, and a Pakistani city. This is the gate for listings, requirements, search, and matches. Authenticated businesses can open another business at `/businesses/{id}` to see the public profile details.
 
 **User profile** (`/profile`): name, email, password, account deletion.
 
@@ -119,14 +123,14 @@ Authenticated businesses search active listings at `/materials/search?q=...`.
 2. Laravel checks AI health. If the service is down, the page shows an error and existing data is left alone.
 3. Laravel backfills missing or stale embeddings for active listings.
 4. The query is sent to `POST /embed`.
-5. PostgreSQL ranks **active** listings by cosine similarity and returns up to `MATCHING_SEARCH_LIMIT` (default 20).
-6. Laravel sends the same query once to OpenRouter `particle-ai/particle-1:free` using `OPENROUTER_API_KEY`. The model only extracts structured constraints. It does not rank or compare listings.
-7. Laravel validates the JSON and checks hard constraints against listing fields. Preferences stay informational.
-8. The UI shows **Matches meeting requirements** and **Other relevant materials**, both still ordered by semantic similarity. If extraction fails, the page keeps the original semantic list.
+5. PostgreSQL ranks **active** listings by cosine similarity and returns up to `MATCHING_SEARCH_LIMIT` (default 100).
+6. Laravel sends the same query to Gemini `gemini-3.5-flash-lite` using `GEMINI_API_KEY`. Temporary Gemini errors are retried. The model only extracts structured constraints. It does not rank or compare listings.
+7. Laravel validates the JSON and checks hard constraints against listing fields. Preferences stay informational. A stated max price without “total” is compared with the listing unit price.
+8. The UI shows **Matches meeting requirements** and **Other relevant materials**, both still ordered by semantic similarity. **Other relevant materials** only includes listings whose similarity is greater than `MATCHING_SEARCH_OTHER_MIN_SIMILARITY` (default `0.25`). Each section shows 10 listings per page. If extraction fails, the page keeps the original semantic list, also 10 per page.
 
 Quantity, unit, price, availability, and location are displayed from the listing record. The similarity score ranks text meaning only.
 
-Search includes all active listings, including the searcher’s own. Result cards are informational. Listing CRUD pages remain owner-only.
+Search includes all active listings, including the searcher’s own. Own listings stay visible and are labeled with a **Your listing** badge. Result cards show two per row on wider screens. Each card has **View Business**, **WhatsApp**, and **Email** actions. WhatsApp uses the seller phone. Email uses the seller account email. Listing CRUD pages remain owner-only.
 
 ## 6. Match generation and review
 
@@ -210,6 +214,7 @@ Search and matching rank written text with MiniLM + pgvector. They do not verify
 | Area | Path |
 |---|---|
 | Web routes | `web/routes/web.php`, `web/routes/auth.php` |
+| Business profiles | `web/app/Http/Controllers/BusinessProfileController.php` |
 | Listings | `web/app/Http/Controllers/MaterialListingController.php` |
 | Requirements | `web/app/Http/Controllers/MaterialRequirementController.php` |
 | Matches | `web/app/Http/Controllers/MaterialMatchController.php` |

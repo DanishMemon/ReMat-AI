@@ -41,8 +41,10 @@
         <env name="MATCHING_EMBEDDING_MODEL" value="sentence-transformers/all-MiniLM-L6-v2"/>
         <env name="MATCHING_EMBEDDING_DIMENSIONS" value="384"/>
         <env name="MATCHING_MIN_SIMILARITY" value="0.45"/>
-        <env name="OPENROUTER_API_KEY" value=""/>
-        <env name="OPENROUTER_MODEL" value="particle-ai/particle-1:free"/>
-        <env name="OPENROUTER_TIMEOUT" value="5"/>
+        <env name="MATCHING_SEARCH_LIMIT" value="100"/>
+        <env name="MATCHING_SEARCH_OTHER_MIN_SIMILARITY" value="0.25"/>
+        <env name="GEMINI_API_KEY" value=""/>
+        <env name="GEMINI_MODEL" value="gemini-3.5-flash-lite"/>
+        <env name="GEMINI_TIMEOUT" value="5"/>
     </php>
 </phpunit>

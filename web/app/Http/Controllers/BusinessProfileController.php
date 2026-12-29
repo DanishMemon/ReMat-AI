@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BusinessProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -77,6 +78,26 @@ class BusinessProfileController extends Controller
     {
         return Inertia::render('BusinessProfile/Edit', [
             'profile' => $request->user()->businessProfile,
+        ]);
+    }
+
+    public function show(Request $request, BusinessProfile $businessProfile): Response
+    {
+        $businessProfile->load('user:id,email');
+
+        return Inertia::render('BusinessProfile/Show', [
+            'profile' => [
+                'id' => $businessProfile->id,
+                'business_name' => $businessProfile->business_name,
+                'business_type' => $businessProfile->business_type,
+                'description' => $businessProfile->description,
+                'phone' => $businessProfile->phone,
+                'email' => $businessProfile->user?->email,
+                'address' => $businessProfile->address,
+                'city' => $businessProfile->city,
+                'country_code' => $businessProfile->country_code,
+                'is_own' => (int) $request->user()?->businessProfile?->id === (int) $businessProfile->id,
+            ],
         ]);
     }
 

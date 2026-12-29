@@ -35,7 +35,7 @@ class ListingSearch
         $this->backfillMissingActiveListings();
 
         $vector = $this->vectorLiteral($this->embeddings->embed([$query])[0]);
-        $limit = max(1, min($limit, 50));
+        $limit = max(1, min($limit, 100));
 
         $rows = DB::select(
             'SELECT id, 1 - (embedding <=> ?::vector) AS similarity
@@ -51,7 +51,8 @@ class ListingSearch
         $listings = MaterialListing::query()
             ->with([
                 'materialCategory:id,name,parent_id',
-                'businessProfile:id,business_name,city,country_code',
+                'businessProfile:id,user_id,business_name,business_type,description,phone,address,city,country_code',
+                'businessProfile.user:id,email',
             ])
             ->whereIn('id', $ids)
             ->where('status', 'active')

@@ -134,7 +134,7 @@ class SearchConstraintMatcher
         $basis = $this->hardValue($constraints, 'price_basis');
         $currency = $this->hardValue($constraints, 'currency');
 
-        if (! is_string($basis) || ! is_string($currency) || $listing->price_per_unit === null) {
+        if (! is_string($currency) || $listing->price_per_unit === null) {
             return false;
         }
 
@@ -153,7 +153,7 @@ class SearchConstraintMatcher
         $unit = $this->hardValue($constraints, 'unit');
 
         if (! is_string($unit)) {
-            return false;
+            return $basis !== 'per_unit' && (float) $listing->price_per_unit <= $maxPrice;
         }
 
         $price = MaterialMatchCompatibility::convertPricePerUnit(

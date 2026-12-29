@@ -97,6 +97,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/business-profile', [BusinessProfileController::class, 'update'])
     ->name('business-profile.update');
     Route::middleware(['verified', 'business.profile.complete'])->group(function () {
+        Route::get('/businesses/{businessProfile}', [BusinessProfileController::class, 'show'])
+            ->name('businesses.show');
         Route::get('/materials', [MaterialListingController::class, 'index'])
             ->name('materials.index');
         Route::get('/materials/search', [MaterialListingController::class, 'search'])

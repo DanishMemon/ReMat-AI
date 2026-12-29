@@ -99,6 +99,26 @@ class SearchConstraintTest extends TestCase
         $this->assertCount(3, $partition['other']);
     }
 
+    public function test_hard_price_without_basis_compares_listing_unit_price(): void
+    {
+        $cheap = $this->listing('Cotton cutting waste', 2600, 85, 'kg', 'Karachi');
+        $expensive = $this->listing('Cotton greige fabric', 2400, 320, 'kg', 'Faisalabad');
+
+        $partition = (new SearchConstraintMatcher)->partition(collect([$expensive, $cheap]), [
+            'material' => ['value' => 'cotton', 'strength' => 'hard'],
+            'quantity' => ['value' => 1000.0, 'strength' => 'hard'],
+            'unit' => ['value' => 'kg', 'strength' => 'hard'],
+            'max_price' => ['value' => 300.0, 'strength' => 'hard'],
+            'currency' => ['value' => 'PKR', 'strength' => 'hard'],
+            'price_basis' => ['value' => null, 'strength' => 'unknown'],
+            'condition' => ['value' => null, 'strength' => 'unknown'],
+            'location' => ['value' => null, 'strength' => 'unknown'],
+        ]);
+
+        $this->assertSame(['Cotton cutting waste'], $partition['meeting']->pluck('material_name')->all());
+        $this->assertSame(['Cotton greige fabric'], $partition['other']->pluck('material_name')->all());
+    }
+
     public function test_total_price_uses_quantity_times_unit_price(): void
     {
         $within = $this->listing('Cotton fabric', 100, 500, 'kg', 'Karachi');

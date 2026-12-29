@@ -89,6 +89,7 @@ class MaterialListingController extends Controller
     ): Response {
         $this->authorize('viewAny', MaterialListing::class);
 
+        $businessProfile = $this->businessProfile($request);
         $query = trim((string) $request->validated('q', ''));
         $results = [];
         $meetingRequirements = [];
@@ -103,16 +104,19 @@ class MaterialListingController extends Controller
         if ($query !== '') {
             try {
                 $listings = $search->search($query, (int) config('matching.search_limit'));
-                $results = $listings->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing))->all();
+                $results = $listings->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing, $businessProfile->id))->all();
                 $extraction = $extractor->extract($query);
 
                 if ($extraction['status'] === 'ok') {
                     $partition = $matcher->partition($listings, $extraction['constraints']);
                     $meetingRequirements = $partition['meeting']
-                        ->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing))
+                        ->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing, $businessProfile->id))
                         ->all();
+                    $otherMinSimilarity = (float) config('matching.search_other_min_similarity');
                     $otherRelevant = $partition['other']
-                        ->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing))
+                        ->filter(fn (MaterialListing $listing) => (float) $listing->similarity > $otherMinSimilarity)
+                        ->map(fn (MaterialListing $listing) => $this->presentSearchListing($listing, $businessProfile->id))
+                        ->values()
                         ->all();
                 }
             } catch (EmbeddingServiceUnavailableException $exception) {
@@ -127,7 +131,7 @@ class MaterialListingController extends Controller
             'otherRelevant' => $otherRelevant,
             'extraction' => $extraction,
             'error' => $error,
-            'disclaimer' => 'Results stay ranked by semantic similarity. Explicit requirements are checked against the listing record. Listings that do not meet a stated requirement stay visible as other relevant materials.',
+            'disclaimer' => 'Search includes active marketplace listings, including your own. A result is not a match with another business. Explicit requirements are checked against the listing record. Other relevant materials only include listings above the similarity cutoff.',
         ]);
     }
 
@@ -249,7 +253,7 @@ class MaterialListingController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function presentSearchListing(MaterialListing $listing): array
+    private function presentSearchListing(MaterialListing $listing, int $businessProfileId): array
     {
         return [
             'id' => $listing->id,
@@ -267,8 +271,15 @@ class MaterialListingController extends Controller
             'available_until' => $listing->available_until?->toDateString(),
             'status' => $listing->status,
             'similarity' => $listing->similarity,
+            'is_own' => (int) $listing->business_profile_id === $businessProfileId,
             'material_category' => $listing->materialCategory,
-            'business_profile' => $listing->businessProfile,
+            'business_profile' => $listing->businessProfile ? [
+                'id' => $listing->businessProfile->id,
+                'business_name' => $listing->businessProfile->business_name,
+                'city' => $listing->businessProfile->city,
+                'phone' => $listing->businessProfile->phone,
+                'email' => $listing->businessProfile->user?->email,
+            ] : null,
         ];
     }
 

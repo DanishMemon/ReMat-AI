@@ -28,7 +28,7 @@ class MaterialListingSearchTest extends TestCase
     /**
      * @var (\Closure(\Illuminate\Http\Client\Request): mixed)|null
      */
-    private $openRouterFake = null;
+    private $geminiFake = null;
 
     protected function setUp(): void
     {
@@ -154,7 +154,7 @@ class MaterialListingSearchTest extends TestCase
     public function test_search_ranks_the_closer_listing_first_and_returns_real_records(): void
     {
         [$user] = $this->businessUser();
-        [, $sellerProfile] = $this->businessUser();
+        [$sellerUser, $sellerProfile] = $this->businessUser();
         $category = MaterialCategory::factory()->create();
 
         $cotton = MaterialListing::factory()->create([
@@ -198,7 +198,70 @@ class MaterialListingSearchTest extends TestCase
                 ->where('results.0.quantity', '2400.000')
                 ->where('results.0.unit', 'm')
                 ->where('results.0.city', 'Faisalabad')
+                ->where('results.0.is_own', false)
+                ->where('results.0.business_profile.id', $sellerProfile->id)
+                ->where('results.0.business_profile.business_name', $sellerProfile->business_name)
+                ->where('results.0.business_profile.phone', $sellerProfile->phone)
+                ->where('results.0.business_profile.email', $sellerUser->email)
                 ->where('results.1.id', $steel->id)
+                ->where('results.1.is_own', false)
+            );
+    }
+
+    public function test_search_returns_more_than_twenty_ranked_listings(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create(['name' => 'Cotton']);
+
+        for ($index = 1; $index <= 21; $index++) {
+            $listing = $this->searchListing($sellerProfile->id, $category, [
+                'title' => 'Cotton listing '.$index,
+                'material_name' => 'Cotton fabric',
+            ]);
+            $this->storeVector($listing, $this->axisVector(0));
+        }
+
+        $this->mockEmbedding($this->axisVector(0));
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => 'cotton']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('results', 21)
+            );
+    }
+
+    public function test_search_marks_the_searchers_own_listings(): void
+    {
+        [$user, $profile] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create(['name' => 'Cotton']);
+
+        $own = $this->searchListing($profile->id, $category, [
+            'title' => 'Cotton cutting waste bales',
+            'material_name' => 'Cotton cutting waste',
+            'quantity' => 2600,
+            'unit' => 'kg',
+        ]);
+        $other = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Surplus cotton greige fabric rolls',
+            'material_name' => 'Cotton greige fabric',
+            'quantity' => 2400,
+            'unit' => 'm',
+        ]);
+
+        $this->storeVector($own, $this->axisVector(0));
+        $this->storeVector($other, $this->axisVector(0));
+        $this->mockEmbedding($this->axisVector(0));
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => '1000 kg cotton']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('results', 2)
+                ->where('results', fn ($rows) => collect($rows)->firstWhere('id', $own->id)['is_own'] === true)
+                ->where('results', fn ($rows) => collect($rows)->firstWhere('id', $other->id)['is_own'] === false)
             );
     }
 
@@ -299,7 +362,7 @@ class MaterialListingSearchTest extends TestCase
         $this->storeVector($short, $this->axisVector(0));
         $this->storeVector($steel, $this->axisVector(1));
         $this->mockEmbedding($this->axisVector(0));
-        $this->fakeOpenRouter($this->constraintPayload([
+        $this->fakeGemini($this->constraintPayload([
             'material' => ['value' => 'cotton', 'strength' => 'hard'],
             'quantity' => ['value' => 200, 'strength' => 'hard'],
             'unit' => ['value' => 'kg', 'strength' => 'hard'],
@@ -322,16 +385,122 @@ class MaterialListingSearchTest extends TestCase
                 ->has('results', 3)
                 ->has('meetingRequirements', 1)
                 ->where('meetingRequirements.0.id', $enough->id)
-                ->has('otherRelevant', 2)
-                ->where('otherRelevant', fn ($rows) => collect($rows)->pluck('id')->sort()->values()->all() === collect([$short->id, $steel->id])->sort()->values()->all())
+                ->has('otherRelevant', 1)
+                ->where('otherRelevant.0.id', $short->id)
             );
 
         $this->assertSame(
             1,
             collect(Http::recorded())
-                ->filter(fn (array $pair) => str_contains($pair[0]->url(), 'openrouter.ai'))
+                ->filter(fn (array $pair) => str_contains($pair[0]->url(), 'generativelanguage.googleapis.com'))
                 ->count(),
         );
+    }
+
+    public function test_other_relevant_section_hides_listings_at_or_below_the_similarity_cutoff(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create(['name' => 'Cotton']);
+
+        $enough = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Surplus cotton greige fabric rolls',
+            'material_name' => 'Cotton greige fabric',
+            'quantity' => 250,
+            'unit' => 'kg',
+            'city' => 'Karachi',
+        ]);
+        $near = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Small cotton sample',
+            'material_name' => 'Cotton fabric',
+            'quantity' => 40,
+            'unit' => 'kg',
+            'city' => 'Karachi',
+        ]);
+        $far = $this->searchListing($sellerProfile->id, MaterialCategory::factory()->create(['name' => 'Steel']), [
+            'title' => 'Stainless steel sheet offcuts',
+            'material_name' => 'Stainless steel offcuts',
+            'quantity' => 500,
+            'unit' => 'kg',
+            'city' => 'Karachi',
+        ]);
+
+        $this->storeVector($enough, $this->axisVector(0));
+        $this->storeVector($near, $this->similarityVector(0.40));
+        $this->storeVector($far, $this->similarityVector(0.25));
+        $this->mockEmbedding($this->axisVector(0));
+        $this->fakeGemini($this->constraintPayload([
+            'material' => ['value' => 'cotton', 'strength' => 'hard'],
+            'quantity' => ['value' => 200, 'strength' => 'hard'],
+            'unit' => ['value' => 'kg', 'strength' => 'hard'],
+        ]));
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => '200 kg cotton']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('meetingRequirements', 1)
+                ->where('meetingRequirements.0.id', $enough->id)
+                ->has('otherRelevant', 1)
+                ->where('otherRelevant.0.id', $near->id)
+            );
+    }
+
+    public function test_search_unwraps_array_wrapped_gemini_constraints(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create(['name' => 'Cotton']);
+
+        $enough = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Cotton cutting waste bales',
+            'material_name' => 'Cotton cutting waste',
+            'quantity' => 2600,
+            'unit' => 'kg',
+            'price_per_unit' => 85,
+            'currency' => 'PKR',
+            'city' => 'Karachi',
+        ]);
+        $short = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Surplus cotton yarn cones',
+            'material_name' => 'Cotton yarn',
+            'quantity' => 750,
+            'unit' => 'kg',
+            'price_per_unit' => 480,
+            'city' => 'Karachi',
+        ]);
+
+        $this->storeVector($enough, $this->axisVector(0));
+        $this->storeVector($short, $this->axisVector(0));
+        $this->mockEmbedding($this->axisVector(0));
+        config(['matching.gemini_api_key' => 'test-key']);
+        $this->geminiFake = fn () => Http::response([
+            'candidates' => [[
+                'content' => [
+                    'parts' => [[
+                        'text' => json_encode([$this->constraintPayload([
+                            'material' => ['value' => 'cotton', 'strength' => 'hard'],
+                            'quantity' => ['value' => 1000, 'strength' => 'hard'],
+                            'unit' => ['value' => 'kg', 'strength' => 'hard'],
+                            'location' => ['value' => 'karachi', 'strength' => 'hard'],
+                        ])]),
+                    ]],
+                ],
+            ]],
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => '1000 kg cotton in karachi']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('extraction.status', 'ok')
+                ->where('extraction.constraints.quantity.value', 1000)
+                ->where('extraction.constraints.location.value', 'karachi')
+                ->has('meetingRequirements', 1)
+                ->where('meetingRequirements.0.id', $enough->id)
+                ->has('otherRelevant', 1)
+                ->where('otherRelevant.0.id', $short->id)
+            );
     }
 
     public function test_search_keeps_semantic_results_when_extraction_fails(): void
@@ -344,15 +513,15 @@ class MaterialListingSearchTest extends TestCase
         ]);
         $this->storeVector($listing, $this->axisVector(0));
         $this->mockEmbedding($this->axisVector(0));
-        config(['matching.openrouter_api_key' => 'test-key']);
+        config(['matching.gemini_api_key' => 'test-key']);
 
         foreach ([
-            Http::response(['error' => ['message' => 'No free models available']], 503),
+            Http::response(['error' => ['message' => 'The service is unavailable']], 503),
             Http::response(['error' => ['message' => 'Rate limit']], 429),
-            Http::response(['choices' => [['message' => ['content' => 'not json']]]]),
+            Http::response(['candidates' => [['content' => ['parts' => [['text' => 'not json']]]]]]),
             Http::failedConnection(),
         ] as $response) {
-            $this->openRouterFake = fn () => $response;
+            $this->geminiFake = fn () => $response;
 
             $this->actingAs($user)
                 ->get(route('materials.search', ['q' => 'cotton 200kg']))
@@ -367,7 +536,7 @@ class MaterialListingSearchTest extends TestCase
         }
     }
 
-    public function test_search_keeps_semantic_results_when_the_openrouter_key_is_missing(): void
+    public function test_search_keeps_semantic_results_when_the_gemini_key_is_missing(): void
     {
         [$user] = $this->businessUser();
         [, $sellerProfile] = $this->businessUser();
@@ -376,7 +545,7 @@ class MaterialListingSearchTest extends TestCase
         ]);
         $this->storeVector($listing, $this->axisVector(0));
         $this->mockEmbedding($this->axisVector(0));
-        config(['matching.openrouter_api_key' => '']);
+        config(['matching.gemini_api_key' => '']);
 
         $this->actingAs($user)
             ->get(route('materials.search', ['q' => 'under eighty thousand rupees total']))
@@ -404,9 +573,9 @@ class MaterialListingSearchTest extends TestCase
     private function fakeEmbeddingService(): void
     {
         Http::fake(function ($request) {
-            if (str_contains($request->url(), 'openrouter.ai')) {
-                return $this->openRouterFake
-                    ? ($this->openRouterFake)($request)
+            if (str_contains($request->url(), 'generativelanguage.googleapis.com')) {
+                return $this->geminiFake
+                    ? ($this->geminiFake)($request)
                     : Http::response(['error' => ['message' => 'unavailable']], 503);
             }
 
@@ -457,6 +626,18 @@ class MaterialListingSearchTest extends TestCase
     }
 
     /**
+     * @return list<float>
+     */
+    private function similarityVector(float $similarity): array
+    {
+        $vector = array_fill(0, 384, 0.0);
+        $vector[0] = $similarity;
+        $vector[1] = sqrt(max(0.0, 1 - ($similarity ** 2)));
+
+        return $vector;
+    }
+
+    /**
      * @param  list<float>  $vector
      */
     private function storeVector(MaterialListing $listing, array $vector): void
@@ -499,13 +680,15 @@ class MaterialListingSearchTest extends TestCase
     /**
      * @param  array<string, mixed>  $constraints
      */
-    private function fakeOpenRouter(array $constraints): void
+    private function fakeGemini(array $constraints): void
     {
-        config(['matching.openrouter_api_key' => 'test-key']);
-        $this->openRouterFake = fn () => Http::response([
-            'choices' => [[
-                'message' => [
-                    'content' => json_encode($constraints),
+        config(['matching.gemini_api_key' => 'test-key']);
+        $this->geminiFake = fn () => Http::response([
+            'candidates' => [[
+                'content' => [
+                    'parts' => [
+                        ['text' => json_encode($constraints)],
+                    ],
                 ],
             ]],
         ]);
