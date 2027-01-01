@@ -1,6 +1,7 @@
+import BusinessContactActions from '@/Components/BusinessContactActions';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, router, useForm } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { FormEvent } from 'react';
 import FlashMessages from '../Materials/FlashMessages';
 
 type MatchShow = {
@@ -14,6 +15,12 @@ type MatchShow = {
     final_score: string | number;
     generated_at: string | null;
     role: 'listing_owner' | 'requirement_owner';
+    counterpart: {
+        business_profile_id: number | null;
+        business_name: string | null;
+        phone: string | null;
+        email: string | null;
+    };
     listing: {
         title: string;
         material_name: string;
@@ -29,6 +36,8 @@ type MatchShow = {
         status: string;
         category: string | null;
         business_name: string | null;
+        featured_image_url: string | null;
+        gallery_image_urls: { path: string; url: string }[];
     };
     requirement: {
         title: string;
@@ -44,6 +53,8 @@ type MatchShow = {
         status: string;
         category: string | null;
         business_name: string | null;
+        featured_image_url: string | null;
+        gallery_image_urls: { path: string; url: string }[];
     };
     explanation: {
         summary?: string;
@@ -88,23 +99,15 @@ function Detail({ label, value }: { label: string; value: string }) {
 }
 
 export default function Show({ match }: Props) {
-    const [acting, setActing] = useState(false);
     const form = useForm({
         feedback: match.feedback?.feedback ?? 'relevant',
         comment: match.feedback?.comment ?? '',
     });
 
-    const decide = (action: 'accept' | 'reject') => {
-        setActing(true);
-        router.patch(route(`matches.${action}`, match.id), {}, { onFinish: () => setActing(false) });
-    };
-
     const submitFeedback = (event: FormEvent) => {
         event.preventDefault();
         form.post(route('matches.feedback', match.id));
     };
-
-    const canDecide = match.actionable && (match.status === 'suggested' || match.status === 'accepted' || match.status === 'rejected');
 
     return (
         <AuthenticatedLayout>
@@ -125,28 +128,11 @@ export default function Show({ match }: Props) {
                             Compared with {match.requirement.title}
                         </p>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                        {canDecide && match.status !== 'accepted' && (
-                            <button
-                                type="button"
-                                disabled={acting}
-                                onClick={() => decide('accept')}
-                                className="rounded-lg bg-[#355B3E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#29482F] disabled:opacity-60"
-                            >
-                                Accept
-                            </button>
-                        )}
-                        {canDecide && match.status !== 'rejected' && (
-                            <button
-                                type="button"
-                                disabled={acting}
-                                onClick={() => decide('reject')}
-                                className="rounded-lg border border-[#E6DCC8] bg-white px-4 py-2.5 text-sm font-semibold text-[#875C49] hover:bg-[#FAF7F0] disabled:opacity-60"
-                            >
-                                Reject
-                            </button>
-                        )}
-                    </div>
+                    <BusinessContactActions
+                        businessProfileId={match.counterpart.business_profile_id}
+                        phone={match.counterpart.phone}
+                        email={match.counterpart.email}
+                    />
                 </section>
 
                 <section className="rounded-2xl border border-[#E6DCC8] bg-white p-5 shadow-sm sm:p-7">
@@ -171,6 +157,13 @@ export default function Show({ match }: Props) {
                     <div className="rounded-2xl border border-[#E6DCC8] bg-white p-5 shadow-sm">
                         <h2 className="text-lg font-semibold text-[#493F35]">Listing</h2>
                         <p className="mt-1 text-sm text-[#817969]">{match.listing.business_name}</p>
+                        {match.listing.featured_image_url && (
+                            <img
+                                src={match.listing.featured_image_url}
+                                alt={match.listing.title}
+                                className="mt-4 h-40 w-full rounded-xl object-cover"
+                            />
+                        )}
                         <p className="mt-4 text-sm leading-6 text-[#493F35]">{match.listing.description}</p>
                         <div className="mt-5 grid gap-4 sm:grid-cols-2">
                             <Detail label="Material" value={match.listing.material_name} />
@@ -192,6 +185,13 @@ export default function Show({ match }: Props) {
                     <div className="rounded-2xl border border-[#E6DCC8] bg-white p-5 shadow-sm">
                         <h2 className="text-lg font-semibold text-[#493F35]">Requirement</h2>
                         <p className="mt-1 text-sm text-[#817969]">{match.requirement.business_name}</p>
+                        {match.requirement.featured_image_url && (
+                            <img
+                                src={match.requirement.featured_image_url}
+                                alt={match.requirement.title}
+                                className="mt-4 h-40 w-full rounded-xl object-cover"
+                            />
+                        )}
                         <p className="mt-4 text-sm leading-6 text-[#493F35]">{match.requirement.description}</p>
                         <div className="mt-5 grid gap-4 sm:grid-cols-2">
                             <Detail label="Material" value={match.requirement.material_name ?? 'Not specified'} />

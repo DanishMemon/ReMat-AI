@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call(RolePermissionSeeder::class);
         $this->call(MaterialCategorySeeder::class);
         $this->call(MaterialListingSeeder::class);
+        $this->call(EvaluationCatalogSeeder::class);
 
         if (app()->environment(['local', 'testing'])) {
             User::query()->firstOrCreate(

@@ -53,6 +53,30 @@ class MaterialEmbeddingText
         ]);
     }
 
+    public static function forListingExtraction(MaterialListing $listing): string
+    {
+        return self::join([
+            self::forListing($listing),
+            'Quantity '.$listing->quantity.' '.$listing->unit,
+            $listing->price_per_unit !== null
+                ? 'Price '.$listing->price_per_unit.' '.$listing->currency.' per '.$listing->unit
+                : null,
+            'Location '.$listing->city.($listing->country_code ? ' '.$listing->country_code : ''),
+        ]);
+    }
+
+    public static function forRequirementExtraction(MaterialRequirement $requirement): string
+    {
+        return self::join([
+            self::forRequirement($requirement),
+            'Quantity '.$requirement->quantity.' '.$requirement->unit,
+            $requirement->max_price_per_unit !== null
+                ? 'Max price '.$requirement->max_price_per_unit.' '.$requirement->currency.' per '.$requirement->unit
+                : null,
+            'Location '.$requirement->city.($requirement->country_code ? ' '.$requirement->country_code : ''),
+        ]);
+    }
+
     public static function hash(string $text, string $model): string
     {
         return hash('sha256', $model.'|'.$text);

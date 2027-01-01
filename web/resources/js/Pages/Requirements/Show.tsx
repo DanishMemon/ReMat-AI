@@ -1,4 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import MaterialImageGallery from '@/Components/MaterialImageGallery';
 import Modal from '@/Components/Modal';
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
@@ -27,7 +28,10 @@ type MaterialRequirement = {
     maximum_distance_km: string | number | null;
     needed_by: string | null;
     status: 'active' | 'fulfilled' | 'cancelled' | 'archived';
+    featured_image_url: string | null;
+    gallery_image_urls: { path: string; url: string }[];
     material_category: MaterialCategory | null;
+    matches_count: number;
 };
 
 type Props = {
@@ -101,6 +105,12 @@ export default function Show({ requirement }: Props) {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
+                        <Link
+                            href={route('matches.index', { requirement_id: requirement.id })}
+                            className="inline-flex items-center rounded-lg border border-[#E6DCC8] bg-white px-4 py-2.5 text-sm font-semibold text-[#355B3E] transition hover:bg-[#FAF7F0]"
+                        >
+                            View matches ({requirement.matches_count ?? 0})
+                        </Link>
                         {canEdit && (
                             <Link
                                 href={route('requirements.edit', requirement.id)}
@@ -132,6 +142,12 @@ export default function Show({ requirement }: Props) {
                             {requirement.material_category?.name ?? 'Uncategorized'}
                         </span>
                     </div>
+
+                    <MaterialImageGallery
+                        featuredImageUrl={requirement.featured_image_url}
+                        galleryImages={requirement.gallery_image_urls}
+                        title={requirement.title}
+                    />
 
                     <p className="text-sm leading-6 text-[#493F35]">{requirement.description}</p>
 

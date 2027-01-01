@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\MaterialListing;
+use App\Models\MaterialRequirement;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -22,6 +24,8 @@ class SearchConstraintExtractor
         'location',
     ];
 
+    public const PROMPT_VERSION = 'v2-specific-material';
+
     /**
      * @return array{
      *     status: 'ok'|'skipped'|'failed',
@@ -29,6 +33,24 @@ class SearchConstraintExtractor
      *     message: string|null
      * }
      */
+    public function syncListing(MaterialListing $listing): void
+    {
+        $listing->loadMissing('materialCategory');
+        $this->syncRecord(
+            $listing,
+            MaterialEmbeddingText::forListingExtraction($listing),
+        );
+    }
+
+    public function syncRequirement(MaterialRequirement $requirement): void
+    {
+        $requirement->loadMissing('materialCategory');
+        $this->syncRecord(
+            $requirement,
+            MaterialEmbeddingText::forRequirementExtraction($requirement),
+        );
+    }
+
     public function extract(string $query): array
     {
         $query = trim($query);
@@ -182,9 +204,39 @@ class SearchConstraintExtractor
         return $constraints;
     }
 
+    private function syncRecord(MaterialListing|MaterialRequirement $record, string $text): void
+    {
+        $hash = MaterialEmbeddingText::hash($text, (string) config('matching.gemini_model').'|'.self::PROMPT_VERSION);
+        $apiKey = trim((string) config('matching.gemini_api_key'));
+
+        if (
+            $record->extraction_content_hash === $hash
+            && $record->extraction_status === 'ok'
+        ) {
+            return;
+        }
+
+        if (
+            $record->extraction_content_hash === $hash
+            && $record->extraction_status === 'skipped'
+            && $apiKey === ''
+        ) {
+            return;
+        }
+
+        $result = $this->extract($text);
+
+        $record->forceFill([
+            'extracted_constraints' => $result['constraints'],
+            'extraction_status' => $result['status'],
+            'extraction_content_hash' => $hash,
+            'extracted_at' => now(),
+        ])->saveQuietly();
+    }
+
     private function instructions(): string
     {
-        return 'Extract search constraints as one JSON object, not an array. Keys: material, quantity, unit, max_price, currency, price_basis, condition, location. Each value is {"value":null,"strength":"unknown"}. Set strength to hard only when the query requires it, or preference for words such as preferably or ideally. Convert number words to numbers. Use units kg, g, ton, lb, m, m2, m3, liter, piece, roll, sheet, bag. If a price is stated and the query does not say total, set price_basis to per_unit. Set price_basis to total only when the query says total. currency is an ISO code only when stated, including rupees as PKR. Do not invent missing quantities, prices, units, or locations. If a field is absent, use unknown and null.';
+        return 'Extract search constraints as one JSON object, not an array. Keys: material, quantity, unit, max_price, currency, price_basis, condition, location. Each value is {"value":null,"strength":"unknown"}. Extract only values explicitly stated in the query. Do not invent missing quantities, prices, units, currencies, conditions, or locations. If a field is absent, use unknown and null. material is the stated material and product type together when the query names both, such as cotton fabric, cotton yarn, cotton cutting waste, PET flakes, HDPE regrind, plastic regrind, timber offcuts, or kraft paper. Keep product-type words such as fabric, yarn, waste, fibre, cloth, canvas, offcuts, flakes, regrind, remnants, and scrap when they are stated. Do not drop the product type and return only a broad family such as cotton or plastic. Do not put packaging or form words such as rolls, sheets, bags, cones, or bales into material. Correct only obvious spelling of a stated material word, such as coton to cotton. Do not invent a material that the query does not state. quantity is the stated amount as a number. For quantity phrases such as around, about, at least, or 1000 kg, set quantity to that number and strength hard. max_price is a ceiling, not an exact price. For less than, under, below, up to, around, about, or 400, set max_price to that number and strength hard. Convert number words to numbers. Use units kg, g, ton, lb, m, m2, m3, liter, piece, roll, sheet, bag only when a unit is stated. If a price is stated and the query does not say total, set price_basis to per_unit. Set price_basis to total only when the query says total. currency is an ISO code only when stated, including rupees as PKR. Set strength to hard only when the query requires the field, or preference for words such as preferably or ideally.';
     }
 
     /**

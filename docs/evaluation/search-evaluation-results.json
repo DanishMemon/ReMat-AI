@@ -1,0 +1,3243 @@
+{
+    "dataset": {
+        "listings": 500,
+        "queries": 30,
+        "label_scale": {
+            "2": "Highly relevant",
+            "1": "Partially relevant or a useful alternative with discrepancies",
+            "0": "Not relevant"
+        }
+    },
+    "metrics": {
+        "strict_precision_at_5_macro": 0.9400000000000001,
+        "inclusive_precision_at_5_macro": 0.9866666666666667,
+        "mean_latency_ms": 2535.432756666667,
+        "median_latency_ms": 2119.09755,
+        "empty_queries": 0,
+        "queries_with_missing_labels_in_top_5": 0,
+        "precision_convention": "If fewer than 5 results are returned, Precision@5 divides by the actual number returned. Empty result lists are recorded as n/a and excluded from the macro-average. Missing labels are treated as not relevant and counted separately."
+    },
+    "isolation": {
+        "marketplace_listings_present_before_run": 100,
+        "marketplace_active_listings_hidden_during_run": 100,
+        "records_rolled_back": true
+    },
+    "queries": [
+        {
+            "id": "Q01",
+            "text": "cotton fabric",
+            "coverage": [
+                "synonym-base"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 3983.05,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 855,
+                    "listing_key": "L13",
+                    "section": "exact",
+                    "similarity": 0.5819899591225469,
+                    "title": "Cotton knitted fabric rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 844,
+                    "listing_key": "L02",
+                    "section": "exact",
+                    "similarity": 0.5760125770561362,
+                    "title": "Cotton greige fabric surplus",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 939,
+                    "listing_key": "L97",
+                    "section": "exact",
+                    "similarity": 0.5569727352890091,
+                    "title": "Cotton knitted fabric rolls lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 845,
+                    "listing_key": "L03",
+                    "section": "exact",
+                    "similarity": 0.5545670059581406,
+                    "title": "Finished cotton fabric rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 940,
+                    "listing_key": "L98",
+                    "section": "exact",
+                    "similarity": 0.5391648686429946,
+                    "title": "Cotton knitted fabric rolls lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 843,
+                    "listing_key": "L01",
+                    "section": "exact",
+                    "similarity": 0.5374882221221962,
+                    "title": "Cotton greige fabric rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 921,
+                    "listing_key": "L79",
+                    "section": "exact",
+                    "similarity": 0.5337966044191593,
+                    "title": "Finished cotton fabric rolls lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 858,
+                    "listing_key": "L16",
+                    "section": "exact",
+                    "similarity": 0.5333252231284853,
+                    "title": "Polycotton fabric rolls",
+                    "label": 1
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 897,
+                    "listing_key": "L55",
+                    "section": "exact",
+                    "similarity": 0.5330489556164182,
+                    "title": "Cotton fabric short rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 912,
+                    "listing_key": "L70",
+                    "section": "exact",
+                    "similarity": 0.5310969595139704,
+                    "title": "Cotton greige fabric rolls lot 10",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q02",
+            "text": "coton fabric",
+            "coverage": [
+                "spelling"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1349.66,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 0.6,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 964,
+                    "listing_key": "L122",
+                    "section": "exact",
+                    "similarity": 0.4622927032534665,
+                    "title": "Polycotton fabric rolls lot 6",
+                    "label": 1
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 940,
+                    "listing_key": "L98",
+                    "section": "exact",
+                    "similarity": 0.456170889367409,
+                    "title": "Cotton knitted fabric rolls lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 912,
+                    "listing_key": "L70",
+                    "section": "exact",
+                    "similarity": 0.4384046307078673,
+                    "title": "Cotton greige fabric rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 926,
+                    "listing_key": "L84",
+                    "section": "exact",
+                    "similarity": 0.43626669429143183,
+                    "title": "Finished cotton fabric rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 858,
+                    "listing_key": "L16",
+                    "section": "exact",
+                    "similarity": 0.4343733230606729,
+                    "title": "Polycotton fabric rolls",
+                    "label": 1
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 965,
+                    "listing_key": "L123",
+                    "section": "exact",
+                    "similarity": 0.4343522904481376,
+                    "title": "Polycotton fabric rolls lot 7",
+                    "label": 1
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 855,
+                    "listing_key": "L13",
+                    "section": "exact",
+                    "similarity": 0.43355028029377296,
+                    "title": "Cotton knitted fabric rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 908,
+                    "listing_key": "L66",
+                    "section": "exact",
+                    "similarity": 0.4242299885475649,
+                    "title": "Cotton greige fabric rolls lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 959,
+                    "listing_key": "L117",
+                    "section": "exact",
+                    "similarity": 0.42416931102641686,
+                    "title": "Polycotton fabric rolls lot 1",
+                    "label": 1
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 922,
+                    "listing_key": "L80",
+                    "section": "exact",
+                    "similarity": 0.42312565904106814,
+                    "title": "Finished cotton fabric rolls lot 6",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q03",
+            "text": "cotton cloth rolls",
+            "coverage": [
+                "synonym"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2748.25,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 856,
+                    "listing_key": "L14",
+                    "section": "exact",
+                    "similarity": 0.6632963616638294,
+                    "title": "Surplus cotton cloth rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 951,
+                    "listing_key": "L109",
+                    "section": "exact",
+                    "similarity": 0.6266334617108225,
+                    "title": "Surplus cotton cloth rolls lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 947,
+                    "listing_key": "L105",
+                    "section": "exact",
+                    "similarity": 0.6196086591365536,
+                    "title": "Surplus cotton cloth rolls lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 952,
+                    "listing_key": "L110",
+                    "section": "exact",
+                    "similarity": 0.618855852450605,
+                    "title": "Surplus cotton cloth rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 950,
+                    "listing_key": "L108",
+                    "section": "exact",
+                    "similarity": 0.6057432474417465,
+                    "title": "Surplus cotton cloth rolls lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 943,
+                    "listing_key": "L101",
+                    "section": "exact",
+                    "similarity": 0.604648429293884,
+                    "title": "Surplus cotton cloth rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 949,
+                    "listing_key": "L107",
+                    "section": "exact",
+                    "similarity": 0.5970430792259276,
+                    "title": "Surplus cotton cloth rolls lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 945,
+                    "listing_key": "L103",
+                    "section": "exact",
+                    "similarity": 0.59465056013917,
+                    "title": "Surplus cotton cloth rolls lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 944,
+                    "listing_key": "L102",
+                    "section": "exact",
+                    "similarity": 0.5943938912631925,
+                    "title": "Surplus cotton cloth rolls lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 946,
+                    "listing_key": "L104",
+                    "section": "exact",
+                    "similarity": 0.5937316594639918,
+                    "title": "Surplus cotton cloth rolls lot 4",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q04",
+            "text": "1000 kg cotton cutting waste",
+            "coverage": [
+                "quantity",
+                "unit"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1396.9,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 998,
+                    "listing_key": "L156",
+                    "section": "exact",
+                    "similarity": 0.597567403461493,
+                    "title": "Cotton cutting waste bales lot 20",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 993,
+                    "listing_key": "L151",
+                    "section": "exact",
+                    "similarity": 0.5972591282570893,
+                    "title": "Cotton cutting waste bales lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 988,
+                    "listing_key": "L146",
+                    "section": "exact",
+                    "similarity": 0.5935862064361614,
+                    "title": "Cotton cutting waste bales lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 994,
+                    "listing_key": "L152",
+                    "section": "exact",
+                    "similarity": 0.58769958165889,
+                    "title": "Cotton cutting waste bales lot 16",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 997,
+                    "listing_key": "L155",
+                    "section": "exact",
+                    "similarity": 0.581515133380894,
+                    "title": "Cotton cutting waste bales lot 19",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 990,
+                    "listing_key": "L148",
+                    "section": "exact",
+                    "similarity": 0.5555808213006971,
+                    "title": "Cotton cutting waste bales lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 989,
+                    "listing_key": "L147",
+                    "section": "exact",
+                    "similarity": 0.5553587013055442,
+                    "title": "Cotton cutting waste bales lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 985,
+                    "listing_key": "L143",
+                    "section": "exact",
+                    "similarity": 0.5534318025789496,
+                    "title": "Cotton cutting waste bales lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 992,
+                    "listing_key": "L150",
+                    "section": "exact",
+                    "similarity": 0.5522569622533995,
+                    "title": "Cotton cutting waste bales lot 14",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 986,
+                    "listing_key": "L144",
+                    "section": "exact",
+                    "similarity": 0.5519151954701436,
+                    "title": "Cotton cutting waste bales lot 8",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q05",
+            "text": "cotton fabric in Lahore",
+            "coverage": [
+                "city"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2009.49,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 0.8,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 927,
+                    "listing_key": "L85",
+                    "section": "exact",
+                    "similarity": 0.6485181660343321,
+                    "title": "Finished cotton fabric rolls lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 917,
+                    "listing_key": "L75",
+                    "section": "exact",
+                    "similarity": 0.6342212397788523,
+                    "title": "Finished cotton fabric rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 959,
+                    "listing_key": "L117",
+                    "section": "exact",
+                    "similarity": 0.6225121842317483,
+                    "title": "Polycotton fabric rolls lot 1",
+                    "label": 1
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 913,
+                    "listing_key": "L71",
+                    "section": "exact",
+                    "similarity": 0.6222812122786409,
+                    "title": "Cotton greige fabric rolls lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 903,
+                    "listing_key": "L61",
+                    "section": "exact",
+                    "similarity": 0.6168897380298544,
+                    "title": "Cotton greige fabric rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 935,
+                    "listing_key": "L93",
+                    "section": "exact",
+                    "similarity": 0.616886698193152,
+                    "title": "Cotton knitted fabric rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1033,
+                    "listing_key": "L191",
+                    "section": "relevant",
+                    "similarity": 0.6928209662437439,
+                    "title": "Silk fabric remnants lot 1",
+                    "label": 0
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 989,
+                    "listing_key": "L147",
+                    "section": "relevant",
+                    "similarity": 0.6544526425330267,
+                    "title": "Cotton cutting waste bales lot 11",
+                    "label": 0
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1036,
+                    "listing_key": "L194",
+                    "section": "relevant",
+                    "similarity": 0.6520229578018188,
+                    "title": "Silk fabric remnants lot 4",
+                    "label": 0
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 999,
+                    "listing_key": "L157",
+                    "section": "relevant",
+                    "similarity": 0.6413989640533023,
+                    "title": "Recycled cotton fibre bales lot 1",
+                    "label": 0
+                }
+            ]
+        },
+        {
+            "id": "Q06",
+            "text": "cotton fabric under 300 PKR",
+            "coverage": [
+                "price"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1660,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 0.6,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 844,
+                    "listing_key": "L02",
+                    "section": "exact",
+                    "similarity": 0.4960121214389801,
+                    "title": "Cotton greige fabric surplus",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 929,
+                    "listing_key": "L87",
+                    "section": "exact",
+                    "similarity": 0.4956047534942627,
+                    "title": "Finished cotton fabric rolls lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 964,
+                    "listing_key": "L122",
+                    "section": "exact",
+                    "similarity": 0.4943363666534424,
+                    "title": "Polycotton fabric rolls lot 6",
+                    "label": 1
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 961,
+                    "listing_key": "L119",
+                    "section": "exact",
+                    "similarity": 0.49415279907443543,
+                    "title": "Polycotton fabric rolls lot 3",
+                    "label": 1
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 932,
+                    "listing_key": "L90",
+                    "section": "exact",
+                    "similarity": 0.4881358742713928,
+                    "title": "Finished cotton fabric rolls lot 16",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 915,
+                    "listing_key": "L73",
+                    "section": "exact",
+                    "similarity": 0.4844355285167694,
+                    "title": "Cotton greige fabric rolls lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 911,
+                    "listing_key": "L69",
+                    "section": "exact",
+                    "similarity": 0.47899121046066284,
+                    "title": "Cotton greige fabric rolls lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 908,
+                    "listing_key": "L66",
+                    "section": "exact",
+                    "similarity": 0.47876283653004037,
+                    "title": "Cotton greige fabric rolls lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 966,
+                    "listing_key": "L124",
+                    "section": "exact",
+                    "similarity": 0.47730231285095215,
+                    "title": "Polycotton fabric rolls lot 8",
+                    "label": 1
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 867,
+                    "listing_key": "L25",
+                    "section": "relevant",
+                    "similarity": 0.5580320358276367,
+                    "title": "PP woven sack scrap",
+                    "label": 0
+                }
+            ]
+        },
+        {
+            "id": "Q07",
+            "text": "paper rolls",
+            "coverage": [
+                "synonym",
+                "form"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1639.75,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 872,
+                    "listing_key": "L30",
+                    "section": "exact",
+                    "similarity": 0.6297022700309798,
+                    "title": "Kraft paper rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1145,
+                    "listing_key": "L303",
+                    "section": "exact",
+                    "similarity": 0.6285415138552768,
+                    "title": "Kraft paper rolls lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1146,
+                    "listing_key": "L304",
+                    "section": "exact",
+                    "similarity": 0.6273663862129231,
+                    "title": "Kraft paper rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1148,
+                    "listing_key": "L306",
+                    "section": "exact",
+                    "similarity": 0.618776463343117,
+                    "title": "Kraft paper rolls lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1149,
+                    "listing_key": "L307",
+                    "section": "exact",
+                    "similarity": 0.6173481205286836,
+                    "title": "Kraft paper rolls lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1143,
+                    "listing_key": "L301",
+                    "section": "exact",
+                    "similarity": 0.6032293675405175,
+                    "title": "Kraft paper rolls lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1144,
+                    "listing_key": "L302",
+                    "section": "exact",
+                    "similarity": 0.600586163927774,
+                    "title": "Kraft paper rolls lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 877,
+                    "listing_key": "L35",
+                    "section": "exact",
+                    "similarity": 0.5999811172507862,
+                    "title": "Kraft paper rolls premium lot",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1151,
+                    "listing_key": "L309",
+                    "section": "exact",
+                    "similarity": 0.598327827752622,
+                    "title": "Kraft paper rolls lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1147,
+                    "listing_key": "L305",
+                    "section": "exact",
+                    "similarity": 0.5974060536977032,
+                    "title": "Kraft paper rolls lot 11",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q08",
+            "text": "kraft paper",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1890.78,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 872,
+                    "listing_key": "L30",
+                    "section": "exact",
+                    "similarity": 0.6163524389267011,
+                    "title": "Kraft paper rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 873,
+                    "listing_key": "L31",
+                    "section": "exact",
+                    "similarity": 0.6150812002871285,
+                    "title": "Kraft paper sheets",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 871,
+                    "listing_key": "L29",
+                    "section": "exact",
+                    "similarity": 0.5838999400198506,
+                    "title": "Kraft paper roll surplus",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1146,
+                    "listing_key": "L304",
+                    "section": "exact",
+                    "similarity": 0.5732056752916779,
+                    "title": "Kraft paper rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 877,
+                    "listing_key": "L35",
+                    "section": "exact",
+                    "similarity": 0.550445848650235,
+                    "title": "Kraft paper rolls premium lot",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1162,
+                    "listing_key": "L320",
+                    "section": "exact",
+                    "similarity": 0.5451015451368917,
+                    "title": "Kraft paper sheets lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1145,
+                    "listing_key": "L303",
+                    "section": "exact",
+                    "similarity": 0.5446434563823395,
+                    "title": "Kraft paper rolls lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1143,
+                    "listing_key": "L301",
+                    "section": "exact",
+                    "similarity": 0.5391789353383232,
+                    "title": "Kraft paper rolls lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1161,
+                    "listing_key": "L319",
+                    "section": "exact",
+                    "similarity": 0.5377118266992682,
+                    "title": "Kraft paper sheets lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1152,
+                    "listing_key": "L310",
+                    "section": "exact",
+                    "similarity": 0.5334941704876219,
+                    "title": "Kraft paper rolls lot 16",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q09",
+            "text": "PET flakes in Karachi",
+            "coverage": [
+                "city"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2344.57,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 1068,
+                    "listing_key": "L226",
+                    "section": "exact",
+                    "similarity": 0.7076308305483574,
+                    "title": "Clear PET bottle flakes lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1074,
+                    "listing_key": "L232",
+                    "section": "exact",
+                    "similarity": 0.7063654065132141,
+                    "title": "Clear PET bottle flakes lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1065,
+                    "listing_key": "L223",
+                    "section": "exact",
+                    "similarity": 0.703015923500061,
+                    "title": "Clear PET bottle flakes lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1066,
+                    "listing_key": "L224",
+                    "section": "exact",
+                    "similarity": 0.6972744672678255,
+                    "title": "Clear PET bottle flakes lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1067,
+                    "listing_key": "L225",
+                    "section": "exact",
+                    "similarity": 0.6943810168277623,
+                    "title": "Clear PET bottle flakes lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1070,
+                    "listing_key": "L228",
+                    "section": "exact",
+                    "similarity": 0.6915641610882198,
+                    "title": "Clear PET bottle flakes lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1069,
+                    "listing_key": "L227",
+                    "section": "exact",
+                    "similarity": 0.6914689540863037,
+                    "title": "Clear PET bottle flakes lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1084,
+                    "listing_key": "L242",
+                    "section": "exact",
+                    "similarity": 0.6897806525230408,
+                    "title": "Clear PET bottle flakes lot 22",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1063,
+                    "listing_key": "L221",
+                    "section": "exact",
+                    "similarity": 0.6838617324829102,
+                    "title": "Clear PET bottle flakes lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1064,
+                    "listing_key": "L222",
+                    "section": "exact",
+                    "similarity": 0.6806434583280422,
+                    "title": "Clear PET bottle flakes lot 2",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q10",
+            "text": "HDPE regrind",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 4786.9,
+            "returned": 33,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 899,
+                    "listing_key": "L57",
+                    "section": "exact",
+                    "similarity": 0.607359969177249,
+                    "title": "HDPE drum regrind",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 865,
+                    "listing_key": "L23",
+                    "section": "exact",
+                    "similarity": 0.5950048807260476,
+                    "title": "Washed HDPE drum regrind",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1104,
+                    "listing_key": "L262",
+                    "section": "exact",
+                    "similarity": 0.5887138492635589,
+                    "title": "HDPE drum regrind lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1101,
+                    "listing_key": "L259",
+                    "section": "exact",
+                    "similarity": 0.5731270567699052,
+                    "title": "HDPE drum regrind lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1095,
+                    "listing_key": "L253",
+                    "section": "exact",
+                    "similarity": 0.5546525982229363,
+                    "title": "HDPE drum regrind lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1102,
+                    "listing_key": "L260",
+                    "section": "exact",
+                    "similarity": 0.5530454186770081,
+                    "title": "HDPE drum regrind lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1097,
+                    "listing_key": "L255",
+                    "section": "exact",
+                    "similarity": 0.552559494972229,
+                    "title": "HDPE drum regrind lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1100,
+                    "listing_key": "L258",
+                    "section": "exact",
+                    "similarity": 0.5523153214266715,
+                    "title": "HDPE drum regrind lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1103,
+                    "listing_key": "L261",
+                    "section": "exact",
+                    "similarity": 0.5522654056549072,
+                    "title": "HDPE drum regrind lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1096,
+                    "listing_key": "L254",
+                    "section": "exact",
+                    "similarity": 0.5484287738800049,
+                    "title": "HDPE drum regrind lot 2",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q11",
+            "text": "stainless steel offcuts",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1268.3,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 902,
+                    "listing_key": "L60",
+                    "section": "exact",
+                    "similarity": 0.6574856451170867,
+                    "title": "Stainless steel offcuts mixed",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 879,
+                    "listing_key": "L37",
+                    "section": "exact",
+                    "similarity": 0.6021875617280529,
+                    "title": "Stainless steel sheet offcuts",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1204,
+                    "listing_key": "L362",
+                    "section": "exact",
+                    "similarity": 0.5460936968214873,
+                    "title": "Stainless steel sheet offcuts lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1206,
+                    "listing_key": "L364",
+                    "section": "exact",
+                    "similarity": 0.5401079010834812,
+                    "title": "Stainless steel sheet offcuts lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1200,
+                    "listing_key": "L358",
+                    "section": "exact",
+                    "similarity": 0.5381988562226987,
+                    "title": "Stainless steel sheet offcuts lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1203,
+                    "listing_key": "L361",
+                    "section": "exact",
+                    "similarity": 0.5298623722873713,
+                    "title": "Stainless steel sheet offcuts lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1195,
+                    "listing_key": "L353",
+                    "section": "exact",
+                    "similarity": 0.5285852832445342,
+                    "title": "Stainless steel sheet offcuts lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1201,
+                    "listing_key": "L359",
+                    "section": "exact",
+                    "similarity": 0.5267673416872426,
+                    "title": "Stainless steel sheet offcuts lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1199,
+                    "listing_key": "L357",
+                    "section": "exact",
+                    "similarity": 0.5216323422412678,
+                    "title": "Stainless steel sheet offcuts lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1196,
+                    "listing_key": "L354",
+                    "section": "exact",
+                    "similarity": 0.5178316522937038,
+                    "title": "Stainless steel sheet offcuts lot 2",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q12",
+            "text": "aluminum scrap",
+            "coverage": [
+                "spelling"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 8277.13,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 882,
+                    "listing_key": "L40",
+                    "section": "exact",
+                    "similarity": 0.6779108441498651,
+                    "title": "Aluminum scrap pieces",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1239,
+                    "listing_key": "L397",
+                    "section": "exact",
+                    "similarity": 0.6448438763618515,
+                    "title": "Aluminum scrap pieces lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1248,
+                    "listing_key": "L406",
+                    "section": "exact",
+                    "similarity": 0.639884276403871,
+                    "title": "Aluminum scrap pieces lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1247,
+                    "listing_key": "L405",
+                    "section": "exact",
+                    "similarity": 0.6372748829558573,
+                    "title": "Aluminum scrap pieces lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1240,
+                    "listing_key": "L398",
+                    "section": "exact",
+                    "similarity": 0.6359622099422103,
+                    "title": "Aluminum scrap pieces lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1246,
+                    "listing_key": "L404",
+                    "section": "exact",
+                    "similarity": 0.6344392299652145,
+                    "title": "Aluminum scrap pieces lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1242,
+                    "listing_key": "L400",
+                    "section": "exact",
+                    "similarity": 0.6220062454927732,
+                    "title": "Aluminum scrap pieces lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1245,
+                    "listing_key": "L403",
+                    "section": "exact",
+                    "similarity": 0.6141271225138244,
+                    "title": "Aluminum scrap pieces lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1241,
+                    "listing_key": "L399",
+                    "section": "exact",
+                    "similarity": 0.6128472320528499,
+                    "title": "Aluminum scrap pieces lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1243,
+                    "listing_key": "L401",
+                    "section": "exact",
+                    "similarity": 0.6024991747737914,
+                    "title": "Aluminum scrap pieces lot 5",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q13",
+            "text": "leather offcuts",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1397.82,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 888,
+                    "listing_key": "L46",
+                    "section": "exact",
+                    "similarity": 0.6407124996185303,
+                    "title": "Leather offcuts small lot",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 887,
+                    "listing_key": "L45",
+                    "section": "exact",
+                    "similarity": 0.6366256095990187,
+                    "title": "Chrome-tanned leather offcuts",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1279,
+                    "listing_key": "L437",
+                    "section": "exact",
+                    "similarity": 0.5973588824272156,
+                    "title": "Chrome-tanned leather offcuts lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1276,
+                    "listing_key": "L434",
+                    "section": "exact",
+                    "similarity": 0.5949859264501388,
+                    "title": "Chrome-tanned leather offcuts lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1282,
+                    "listing_key": "L440",
+                    "section": "exact",
+                    "similarity": 0.5892481207847595,
+                    "title": "Chrome-tanned leather offcuts lot 18",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1273,
+                    "listing_key": "L431",
+                    "section": "exact",
+                    "similarity": 0.5849162587573384,
+                    "title": "Chrome-tanned leather offcuts lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1281,
+                    "listing_key": "L439",
+                    "section": "exact",
+                    "similarity": 0.5825592626666594,
+                    "title": "Chrome-tanned leather offcuts lot 17",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1277,
+                    "listing_key": "L435",
+                    "section": "exact",
+                    "similarity": 0.5648977679136116,
+                    "title": "Chrome-tanned leather offcuts lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1274,
+                    "listing_key": "L432",
+                    "section": "exact",
+                    "similarity": 0.5644297263366157,
+                    "title": "Chrome-tanned leather offcuts lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1275,
+                    "listing_key": "L433",
+                    "section": "exact",
+                    "similarity": 0.5577548077398807,
+                    "title": "Chrome-tanned leather offcuts lot 11",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q14",
+            "text": "wooden pallets",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1601.27,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 893,
+                    "listing_key": "L51",
+                    "section": "exact",
+                    "similarity": 0.6985502243041992,
+                    "title": "Wooden pallets small lot",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 892,
+                    "listing_key": "L50",
+                    "section": "exact",
+                    "similarity": 0.6782956123352051,
+                    "title": "Used wooden export pallets",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1318,
+                    "listing_key": "L476",
+                    "section": "exact",
+                    "similarity": 0.6718333959579468,
+                    "title": "Wooden pallets lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1317,
+                    "listing_key": "L475",
+                    "section": "exact",
+                    "similarity": 0.6493827700614929,
+                    "title": "Wooden pallets lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1313,
+                    "listing_key": "L471",
+                    "section": "exact",
+                    "similarity": 0.6430903673171997,
+                    "title": "Wooden pallets lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1315,
+                    "listing_key": "L473",
+                    "section": "exact",
+                    "similarity": 0.6373838186264038,
+                    "title": "Wooden pallets lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1316,
+                    "listing_key": "L474",
+                    "section": "exact",
+                    "similarity": 0.6363357305526733,
+                    "title": "Wooden pallets lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1311,
+                    "listing_key": "L469",
+                    "section": "exact",
+                    "similarity": 0.6320920805876218,
+                    "title": "Wooden pallets lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1314,
+                    "listing_key": "L472",
+                    "section": "exact",
+                    "similarity": 0.6200737357139587,
+                    "title": "Wooden pallets lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1310,
+                    "listing_key": "L468",
+                    "section": "exact",
+                    "similarity": 0.6168980230749843,
+                    "title": "Wooden pallets lot 2",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q15",
+            "text": "polyester fabric rolls",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2081.65,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 0.6,
+            "inclusive_precision_at_5": 0.8,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 850,
+                    "listing_key": "L08",
+                    "section": "exact",
+                    "similarity": 0.7257471084594727,
+                    "title": "Polyester fabric roll surplus",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 858,
+                    "listing_key": "L16",
+                    "section": "exact",
+                    "similarity": 0.7195708155632019,
+                    "title": "Polycotton fabric rolls",
+                    "label": 1
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 859,
+                    "listing_key": "L17",
+                    "section": "exact",
+                    "similarity": 0.6955844941386894,
+                    "title": "Viscose fabric rolls",
+                    "label": 0
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1014,
+                    "listing_key": "L172",
+                    "section": "exact",
+                    "similarity": 0.6945385336875916,
+                    "title": "Polyester fabric rolls lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1011,
+                    "listing_key": "L169",
+                    "section": "exact",
+                    "similarity": 0.689655601978302,
+                    "title": "Polyester fabric rolls lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1015,
+                    "listing_key": "L173",
+                    "section": "exact",
+                    "similarity": 0.6887396574020386,
+                    "title": "Polyester fabric rolls lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1016,
+                    "listing_key": "L174",
+                    "section": "exact",
+                    "similarity": 0.6847121307425433,
+                    "title": "Polyester fabric rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1017,
+                    "listing_key": "L175",
+                    "section": "exact",
+                    "similarity": 0.6799318385164846,
+                    "title": "Polyester fabric rolls lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1007,
+                    "listing_key": "L165",
+                    "section": "exact",
+                    "similarity": 0.6756381988525391,
+                    "title": "Polyester fabric rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1018,
+                    "listing_key": "L176",
+                    "section": "exact",
+                    "similarity": 0.6740063428878784,
+                    "title": "Polyester fabric rolls lot 12",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q16",
+            "text": "denim remnants",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1404.14,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 852,
+                    "listing_key": "L10",
+                    "section": "exact",
+                    "similarity": 0.7693292498588562,
+                    "title": "Indigo denim cutting remnants",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1049,
+                    "listing_key": "L207",
+                    "section": "exact",
+                    "similarity": 0.7006434976671054,
+                    "title": "Indigo denim cutting remnants lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1054,
+                    "listing_key": "L212",
+                    "section": "exact",
+                    "similarity": 0.6926990930617408,
+                    "title": "Indigo denim cutting remnants lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1053,
+                    "listing_key": "L211",
+                    "section": "exact",
+                    "similarity": 0.6882481575012207,
+                    "title": "Indigo denim cutting remnants lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1046,
+                    "listing_key": "L204",
+                    "section": "exact",
+                    "similarity": 0.68545518094836,
+                    "title": "Indigo denim cutting remnants lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1050,
+                    "listing_key": "L208",
+                    "section": "exact",
+                    "similarity": 0.6831509470939636,
+                    "title": "Indigo denim cutting remnants lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1045,
+                    "listing_key": "L203",
+                    "section": "exact",
+                    "similarity": 0.6802779030634235,
+                    "title": "Indigo denim cutting remnants lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1051,
+                    "listing_key": "L209",
+                    "section": "exact",
+                    "similarity": 0.6749555662300857,
+                    "title": "Indigo denim cutting remnants lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1052,
+                    "listing_key": "L210",
+                    "section": "exact",
+                    "similarity": 0.6718782186508179,
+                    "title": "Indigo denim cutting remnants lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1047,
+                    "listing_key": "L205",
+                    "section": "exact",
+                    "similarity": 0.6660606265068054,
+                    "title": "Indigo denim cutting remnants lot 3",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q17",
+            "text": "1000 kg PET flakes under 230 PKR",
+            "coverage": [
+                "quantity",
+                "price"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2772.74,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 1080,
+                    "listing_key": "L238",
+                    "section": "exact",
+                    "similarity": 0.5492746175200203,
+                    "title": "Clear PET bottle flakes lot 18",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1085,
+                    "listing_key": "L243",
+                    "section": "exact",
+                    "similarity": 0.5492252976164054,
+                    "title": "Clear PET bottle flakes lot 23",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1084,
+                    "listing_key": "L242",
+                    "section": "exact",
+                    "similarity": 0.5416723166899502,
+                    "title": "Clear PET bottle flakes lot 22",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1077,
+                    "listing_key": "L235",
+                    "section": "exact",
+                    "similarity": 0.5395411801885152,
+                    "title": "Clear PET bottle flakes lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1068,
+                    "listing_key": "L226",
+                    "section": "exact",
+                    "similarity": 0.5357443051643008,
+                    "title": "Clear PET bottle flakes lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1065,
+                    "listing_key": "L223",
+                    "section": "exact",
+                    "similarity": 0.5347239652440579,
+                    "title": "Clear PET bottle flakes lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1081,
+                    "listing_key": "L239",
+                    "section": "exact",
+                    "similarity": 0.5342447439286275,
+                    "title": "Clear PET bottle flakes lot 19",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1073,
+                    "listing_key": "L231",
+                    "section": "exact",
+                    "similarity": 0.5333546678212493,
+                    "title": "Clear PET bottle flakes lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1072,
+                    "listing_key": "L230",
+                    "section": "exact",
+                    "similarity": 0.5282647294840387,
+                    "title": "Clear PET bottle flakes lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1076,
+                    "listing_key": "L234",
+                    "section": "exact",
+                    "similarity": 0.5215794418359468,
+                    "title": "Clear PET bottle flakes lot 14",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q18",
+            "text": "cotton yarn cones",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 1249.73,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 847,
+                    "listing_key": "L05",
+                    "section": "exact",
+                    "similarity": 0.7872785564446022,
+                    "title": "Cotton yarn leftover cones",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 846,
+                    "listing_key": "L04",
+                    "section": "exact",
+                    "similarity": 0.7690461277961731,
+                    "title": "Cotton yarn cones 30s",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 900,
+                    "listing_key": "L58",
+                    "section": "exact",
+                    "similarity": 0.7602928507415313,
+                    "title": "Cotton yarn 30s cones",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 976,
+                    "listing_key": "L134",
+                    "section": "exact",
+                    "similarity": 0.7387161254882812,
+                    "title": "Cotton yarn cones lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 973,
+                    "listing_key": "L131",
+                    "section": "exact",
+                    "similarity": 0.7119038105010986,
+                    "title": "Cotton yarn cones lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 975,
+                    "listing_key": "L133",
+                    "section": "exact",
+                    "similarity": 0.7092905044555664,
+                    "title": "Cotton yarn cones lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 971,
+                    "listing_key": "L129",
+                    "section": "exact",
+                    "similarity": 0.7068227354778502,
+                    "title": "Cotton yarn cones lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 974,
+                    "listing_key": "L132",
+                    "section": "exact",
+                    "similarity": 0.6936376094818115,
+                    "title": "Cotton yarn cones lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 972,
+                    "listing_key": "L130",
+                    "section": "exact",
+                    "similarity": 0.685903787612915,
+                    "title": "Cotton yarn cones lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 978,
+                    "listing_key": "L136",
+                    "section": "exact",
+                    "similarity": 0.6791932178024532,
+                    "title": "Cotton yarn cones lot 12",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q19",
+            "text": "corrugated cardboard sheets in Islamabad",
+            "coverage": [
+                "city"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 3326.35,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 1168,
+                    "listing_key": "L326",
+                    "section": "exact",
+                    "similarity": 0.7553838041195999,
+                    "title": "Corrugated cardboard sheets lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1165,
+                    "listing_key": "L323",
+                    "section": "exact",
+                    "similarity": 0.7516534476486787,
+                    "title": "Corrugated cardboard sheets lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1166,
+                    "listing_key": "L324",
+                    "section": "exact",
+                    "similarity": 0.7496878653950785,
+                    "title": "Corrugated cardboard sheets lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1169,
+                    "listing_key": "L327",
+                    "section": "exact",
+                    "similarity": 0.7446491274446783,
+                    "title": "Corrugated cardboard sheets lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1163,
+                    "listing_key": "L321",
+                    "section": "exact",
+                    "similarity": 0.7352142930030823,
+                    "title": "Corrugated cardboard sheets lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1167,
+                    "listing_key": "L325",
+                    "section": "exact",
+                    "similarity": 0.734390914440155,
+                    "title": "Corrugated cardboard sheets lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1170,
+                    "listing_key": "L328",
+                    "section": "exact",
+                    "similarity": 0.7338335514068604,
+                    "title": "Corrugated cardboard sheets lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1176,
+                    "listing_key": "L334",
+                    "section": "exact",
+                    "similarity": 0.7324406941199729,
+                    "title": "Corrugated cardboard sheets lot 14",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1164,
+                    "listing_key": "L322",
+                    "section": "exact",
+                    "similarity": 0.71886146068573,
+                    "title": "Corrugated cardboard sheets lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 874,
+                    "listing_key": "L32",
+                    "section": "exact",
+                    "similarity": 0.6537436842918396,
+                    "title": "Unused corrugated carton sheets",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q20",
+            "text": "rubber scrap",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 3590.34,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 890,
+                    "listing_key": "L48",
+                    "section": "exact",
+                    "similarity": 0.6111625068686909,
+                    "title": "Natural rubber sheet scrap",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1295,
+                    "listing_key": "L453",
+                    "section": "exact",
+                    "similarity": 0.5621235631630691,
+                    "title": "Natural rubber sheet scrap lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1292,
+                    "listing_key": "L450",
+                    "section": "exact",
+                    "similarity": 0.5554844670910278,
+                    "title": "Natural rubber sheet scrap lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1299,
+                    "listing_key": "L457",
+                    "section": "exact",
+                    "similarity": 0.5509531765608096,
+                    "title": "Natural rubber sheet scrap lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1298,
+                    "listing_key": "L456",
+                    "section": "exact",
+                    "similarity": 0.5463614138149382,
+                    "title": "Natural rubber sheet scrap lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1291,
+                    "listing_key": "L449",
+                    "section": "exact",
+                    "similarity": 0.5425482664973587,
+                    "title": "Natural rubber sheet scrap lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1296,
+                    "listing_key": "L454",
+                    "section": "exact",
+                    "similarity": 0.5425466844383854,
+                    "title": "Natural rubber sheet scrap lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1300,
+                    "listing_key": "L458",
+                    "section": "exact",
+                    "similarity": 0.541057164543013,
+                    "title": "Natural rubber sheet scrap lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 891,
+                    "listing_key": "L49",
+                    "section": "exact",
+                    "similarity": 0.5382304627230647,
+                    "title": "Rubber crumb bags",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1297,
+                    "listing_key": "L455",
+                    "section": "exact",
+                    "similarity": 0.5237869591966916,
+                    "title": "Natural rubber sheet scrap lot 7",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q21",
+            "text": "copper wire scrap",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2095.3,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 883,
+                    "listing_key": "L41",
+                    "section": "semantic",
+                    "similarity": 0.6841400861740112,
+                    "title": "Clean copper wire scrap",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1257,
+                    "listing_key": "L415",
+                    "section": "semantic",
+                    "similarity": 0.6756025552749634,
+                    "title": "Clean copper wire scrap lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1258,
+                    "listing_key": "L416",
+                    "section": "semantic",
+                    "similarity": 0.6714697676021011,
+                    "title": "Clean copper wire scrap lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1250,
+                    "listing_key": "L408",
+                    "section": "semantic",
+                    "similarity": 0.6575195789337158,
+                    "title": "Clean copper wire scrap lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1256,
+                    "listing_key": "L414",
+                    "section": "semantic",
+                    "similarity": 0.651330828666687,
+                    "title": "Clean copper wire scrap lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1249,
+                    "listing_key": "L407",
+                    "section": "semantic",
+                    "similarity": 0.640459022494614,
+                    "title": "Clean copper wire scrap lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1255,
+                    "listing_key": "L413",
+                    "section": "semantic",
+                    "similarity": 0.6389606214189171,
+                    "title": "Clean copper wire scrap lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1251,
+                    "listing_key": "L409",
+                    "section": "semantic",
+                    "similarity": 0.6338214496480565,
+                    "title": "Clean copper wire scrap lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1252,
+                    "listing_key": "L410",
+                    "section": "semantic",
+                    "similarity": 0.6305545568466187,
+                    "title": "Clean copper wire scrap lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1253,
+                    "listing_key": "L411",
+                    "section": "semantic",
+                    "similarity": 0.6272153854370117,
+                    "title": "Clean copper wire scrap lot 5",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q22",
+            "text": "timber offcuts",
+            "coverage": [
+                "material"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 4593.29,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 894,
+                    "listing_key": "L52",
+                    "section": "exact",
+                    "similarity": 0.7038231315507384,
+                    "title": "Kiln-dried timber offcuts",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1328,
+                    "listing_key": "L486",
+                    "section": "exact",
+                    "similarity": 0.6401090407436526,
+                    "title": "Kiln-dried timber offcuts lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1333,
+                    "listing_key": "L491",
+                    "section": "exact",
+                    "similarity": 0.6154338717460676,
+                    "title": "Kiln-dried timber offcuts lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1319,
+                    "listing_key": "L477",
+                    "section": "exact",
+                    "similarity": 0.6113644838333173,
+                    "title": "Kiln-dried timber offcuts lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1331,
+                    "listing_key": "L489",
+                    "section": "exact",
+                    "similarity": 0.6079099540656788,
+                    "title": "Kiln-dried timber offcuts lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1325,
+                    "listing_key": "L483",
+                    "section": "exact",
+                    "similarity": 0.6072520017623945,
+                    "title": "Kiln-dried timber offcuts lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1327,
+                    "listing_key": "L485",
+                    "section": "exact",
+                    "similarity": 0.6046357154846235,
+                    "title": "Kiln-dried timber offcuts lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1326,
+                    "listing_key": "L484",
+                    "section": "exact",
+                    "similarity": 0.6044802429962314,
+                    "title": "Kiln-dried timber offcuts lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1323,
+                    "listing_key": "L481",
+                    "section": "exact",
+                    "similarity": 0.600752651691441,
+                    "title": "Kiln-dried timber offcuts lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1330,
+                    "listing_key": "L488",
+                    "section": "exact",
+                    "similarity": 0.5973472595214886,
+                    "title": "Kiln-dried timber offcuts lot 12",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q23",
+            "text": "surplus fabric rolls",
+            "coverage": [
+                "no-location"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2103.54,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 850,
+                    "listing_key": "L08",
+                    "section": "semantic",
+                    "similarity": 0.7142193913459778,
+                    "title": "Polyester fabric roll surplus",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 914,
+                    "listing_key": "L72",
+                    "section": "semantic",
+                    "similarity": 0.6949981451034546,
+                    "title": "Cotton greige fabric rolls lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 856,
+                    "listing_key": "L14",
+                    "section": "semantic",
+                    "similarity": 0.6907448768615723,
+                    "title": "Surplus cotton cloth rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 913,
+                    "listing_key": "L71",
+                    "section": "semantic",
+                    "similarity": 0.6817860210474143,
+                    "title": "Cotton greige fabric rolls lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 911,
+                    "listing_key": "L69",
+                    "section": "semantic",
+                    "similarity": 0.6773661971092224,
+                    "title": "Cotton greige fabric rolls lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 910,
+                    "listing_key": "L68",
+                    "section": "semantic",
+                    "similarity": 0.6760792925310568,
+                    "title": "Cotton greige fabric rolls lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 859,
+                    "listing_key": "L17",
+                    "section": "semantic",
+                    "similarity": 0.6743299559158125,
+                    "title": "Viscose fabric rolls",
+                    "label": 1
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 903,
+                    "listing_key": "L61",
+                    "section": "semantic",
+                    "similarity": 0.6735432938609556,
+                    "title": "Cotton greige fabric rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 915,
+                    "listing_key": "L73",
+                    "section": "semantic",
+                    "similarity": 0.6733493208885193,
+                    "title": "Cotton greige fabric rolls lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 912,
+                    "listing_key": "L70",
+                    "section": "semantic",
+                    "similarity": 0.668215016339424,
+                    "title": "Cotton greige fabric rolls lot 10",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q24",
+            "text": "cheap cotton waste for recycling",
+            "coverage": [
+                "price",
+                "no-location"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2138.4,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 993,
+                    "listing_key": "L151",
+                    "section": "semantic",
+                    "similarity": 0.6222949028015137,
+                    "title": "Cotton cutting waste bales lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 998,
+                    "listing_key": "L156",
+                    "section": "semantic",
+                    "similarity": 0.6178909540176392,
+                    "title": "Cotton cutting waste bales lot 20",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 983,
+                    "listing_key": "L141",
+                    "section": "semantic",
+                    "similarity": 0.6073523759841919,
+                    "title": "Cotton cutting waste bales lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 988,
+                    "listing_key": "L146",
+                    "section": "semantic",
+                    "similarity": 0.5966466424850619,
+                    "title": "Cotton cutting waste bales lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 848,
+                    "listing_key": "L06",
+                    "section": "semantic",
+                    "similarity": 0.5943084246744645,
+                    "title": "Baled cotton cutting waste",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 990,
+                    "listing_key": "L148",
+                    "section": "semantic",
+                    "similarity": 0.5919932126998901,
+                    "title": "Cotton cutting waste bales lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 997,
+                    "listing_key": "L155",
+                    "section": "semantic",
+                    "similarity": 0.5881662719348841,
+                    "title": "Cotton cutting waste bales lot 19",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 980,
+                    "listing_key": "L138",
+                    "section": "semantic",
+                    "similarity": 0.588132227174508,
+                    "title": "Cotton cutting waste bales lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 989,
+                    "listing_key": "L147",
+                    "section": "semantic",
+                    "similarity": 0.5827846179732918,
+                    "title": "Cotton cutting waste bales lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 987,
+                    "listing_key": "L145",
+                    "section": "semantic",
+                    "similarity": 0.5804972994623969,
+                    "title": "Cotton cutting waste bales lot 9",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q25",
+            "text": "new cotton greige fabric",
+            "coverage": [
+                "condition"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2136.13,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 844,
+                    "listing_key": "L02",
+                    "section": "semantic",
+                    "similarity": 0.7294005155563354,
+                    "title": "Cotton greige fabric surplus",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 843,
+                    "listing_key": "L01",
+                    "section": "semantic",
+                    "similarity": 0.6231828107346791,
+                    "title": "Cotton greige fabric rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 912,
+                    "listing_key": "L70",
+                    "section": "semantic",
+                    "similarity": 0.587567795805006,
+                    "title": "Cotton greige fabric rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 909,
+                    "listing_key": "L67",
+                    "section": "semantic",
+                    "similarity": 0.5802972566904283,
+                    "title": "Cotton greige fabric rolls lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 915,
+                    "listing_key": "L73",
+                    "section": "semantic",
+                    "similarity": 0.5605376958847046,
+                    "title": "Cotton greige fabric rolls lot 13",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 908,
+                    "listing_key": "L66",
+                    "section": "semantic",
+                    "similarity": 0.5465825470338743,
+                    "title": "Cotton greige fabric rolls lot 6",
+                    "label": 1
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 911,
+                    "listing_key": "L69",
+                    "section": "semantic",
+                    "similarity": 0.5422258973121643,
+                    "title": "Cotton greige fabric rolls lot 9",
+                    "label": 1
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 907,
+                    "listing_key": "L65",
+                    "section": "semantic",
+                    "similarity": 0.5379171922305631,
+                    "title": "Cotton greige fabric rolls lot 5",
+                    "label": 1
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 903,
+                    "listing_key": "L61",
+                    "section": "semantic",
+                    "similarity": 0.5349605956697119,
+                    "title": "Cotton greige fabric rolls lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 910,
+                    "listing_key": "L68",
+                    "section": "semantic",
+                    "similarity": 0.5331745425954744,
+                    "title": "Cotton greige fabric rolls lot 8",
+                    "label": 1
+                }
+            ]
+        },
+        {
+            "id": "Q26",
+            "text": "packaging paper",
+            "coverage": [
+                "synonym"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2060.7,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 0.8,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 872,
+                    "listing_key": "L30",
+                    "section": "semantic",
+                    "similarity": 0.6147662171582124,
+                    "title": "Kraft paper rolls",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 873,
+                    "listing_key": "L31",
+                    "section": "semantic",
+                    "similarity": 0.6019091484655008,
+                    "title": "Kraft paper sheets",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1146,
+                    "listing_key": "L304",
+                    "section": "semantic",
+                    "similarity": 0.5704602003097534,
+                    "title": "Kraft paper rolls lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 876,
+                    "listing_key": "L34",
+                    "section": "semantic",
+                    "similarity": 0.5691395145141799,
+                    "title": "Office paper waste bales",
+                    "label": 1
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1138,
+                    "listing_key": "L296",
+                    "section": "semantic",
+                    "similarity": 0.5670984645427198,
+                    "title": "Kraft paper rolls lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 874,
+                    "listing_key": "L32",
+                    "section": "semantic",
+                    "similarity": 0.5591198205947876,
+                    "title": "Unused corrugated carton sheets",
+                    "label": 1
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1154,
+                    "listing_key": "L312",
+                    "section": "semantic",
+                    "similarity": 0.5575244426727295,
+                    "title": "Kraft paper sheets lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1140,
+                    "listing_key": "L298",
+                    "section": "semantic",
+                    "similarity": 0.5566968586029505,
+                    "title": "Kraft paper rolls lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1143,
+                    "listing_key": "L301",
+                    "section": "semantic",
+                    "similarity": 0.5547502040863037,
+                    "title": "Kraft paper rolls lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1145,
+                    "listing_key": "L303",
+                    "section": "semantic",
+                    "similarity": 0.5519895224577482,
+                    "title": "Kraft paper rolls lot 9",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q27",
+            "text": "metal sheet offcuts",
+            "coverage": [
+                "synonym"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2134.66,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 884,
+                    "listing_key": "L42",
+                    "section": "semantic",
+                    "similarity": 0.6689760286226267,
+                    "title": "Mild steel sheet offcuts",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 879,
+                    "listing_key": "L37",
+                    "section": "semantic",
+                    "similarity": 0.610963665785572,
+                    "title": "Stainless steel sheet offcuts",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 881,
+                    "listing_key": "L39",
+                    "section": "semantic",
+                    "similarity": 0.6052184575535748,
+                    "title": "Aluminium sheet offcuts",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1215,
+                    "listing_key": "L373",
+                    "section": "semantic",
+                    "similarity": 0.6006142139068725,
+                    "title": "Mild steel sheet offcuts lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1224,
+                    "listing_key": "L382",
+                    "section": "semantic",
+                    "similarity": 0.594093251932476,
+                    "title": "Mild steel sheet offcuts lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1216,
+                    "listing_key": "L374",
+                    "section": "semantic",
+                    "similarity": 0.5886605627143058,
+                    "title": "Mild steel sheet offcuts lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1220,
+                    "listing_key": "L378",
+                    "section": "semantic",
+                    "similarity": 0.5850853571244872,
+                    "title": "Mild steel sheet offcuts lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1217,
+                    "listing_key": "L375",
+                    "section": "semantic",
+                    "similarity": 0.5813663504879099,
+                    "title": "Mild steel sheet offcuts lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1223,
+                    "listing_key": "L381",
+                    "section": "semantic",
+                    "similarity": 0.5794193399298595,
+                    "title": "Mild steel sheet offcuts lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1218,
+                    "listing_key": "L376",
+                    "section": "semantic",
+                    "similarity": 0.5768550978216598,
+                    "title": "Mild steel sheet offcuts lot 4",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q28",
+            "text": "plastic regrind",
+            "coverage": [
+                "synonym"
+            ],
+            "extraction_status": "failed",
+            "latency_ms": 2685.5,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 0.8,
+            "inclusive_precision_at_5": 0.8,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 1124,
+                    "listing_key": "L282",
+                    "section": "semantic",
+                    "similarity": 0.5313939610539069,
+                    "title": "PP regrind feedstock lot 10",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1120,
+                    "listing_key": "L278",
+                    "section": "semantic",
+                    "similarity": 0.5286469144435585,
+                    "title": "PP regrind feedstock lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1123,
+                    "listing_key": "L281",
+                    "section": "semantic",
+                    "similarity": 0.5280861258506775,
+                    "title": "PP regrind feedstock lot 9",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1119,
+                    "listing_key": "L277",
+                    "section": "semantic",
+                    "similarity": 0.5196374654769897,
+                    "title": "PP regrind feedstock lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 869,
+                    "listing_key": "L27",
+                    "section": "semantic",
+                    "similarity": 0.5087030237140082,
+                    "title": "Mixed plastic production scrap",
+                    "label": 0
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1118,
+                    "listing_key": "L276",
+                    "section": "semantic",
+                    "similarity": 0.5059032440185547,
+                    "title": "PP regrind feedstock lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 868,
+                    "listing_key": "L26",
+                    "section": "semantic",
+                    "similarity": 0.5040127038955688,
+                    "title": "PP regrind pellets feedstock",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1115,
+                    "listing_key": "L273",
+                    "section": "semantic",
+                    "similarity": 0.5005290209931728,
+                    "title": "PP regrind feedstock lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1117,
+                    "listing_key": "L275",
+                    "section": "semantic",
+                    "similarity": 0.4969225823879242,
+                    "title": "PP regrind feedstock lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 1122,
+                    "listing_key": "L280",
+                    "section": "semantic",
+                    "similarity": 0.4952106183516277,
+                    "title": "PP regrind feedstock lot 8",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q29",
+            "text": "100 kg leather offcuts in Sialkot",
+            "coverage": [
+                "quantity",
+                "city"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2742.39,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 1280,
+                    "listing_key": "L438",
+                    "section": "exact",
+                    "similarity": 0.6626862689630665,
+                    "title": "Chrome-tanned leather offcuts lot 16",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 1270,
+                    "listing_key": "L428",
+                    "section": "exact",
+                    "similarity": 0.6404790114785419,
+                    "title": "Chrome-tanned leather offcuts lot 6",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 1267,
+                    "listing_key": "L425",
+                    "section": "exact",
+                    "similarity": 0.6403410863469736,
+                    "title": "Chrome-tanned leather offcuts lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 1268,
+                    "listing_key": "L426",
+                    "section": "exact",
+                    "similarity": 0.634772783260445,
+                    "title": "Chrome-tanned leather offcuts lot 4",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 1272,
+                    "listing_key": "L430",
+                    "section": "exact",
+                    "similarity": 0.6345740774527753,
+                    "title": "Chrome-tanned leather offcuts lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 1269,
+                    "listing_key": "L427",
+                    "section": "exact",
+                    "similarity": 0.632604740106778,
+                    "title": "Chrome-tanned leather offcuts lot 5",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 1266,
+                    "listing_key": "L424",
+                    "section": "exact",
+                    "similarity": 0.6289356197195507,
+                    "title": "Chrome-tanned leather offcuts lot 2",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 1265,
+                    "listing_key": "L423",
+                    "section": "exact",
+                    "similarity": 0.6195304024499426,
+                    "title": "Chrome-tanned leather offcuts lot 1",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 1271,
+                    "listing_key": "L429",
+                    "section": "exact",
+                    "similarity": 0.6158727865370767,
+                    "title": "Chrome-tanned leather offcuts lot 7",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 887,
+                    "listing_key": "L45",
+                    "section": "exact",
+                    "similarity": 0.443125284537639,
+                    "title": "Chrome-tanned leather offcuts",
+                    "label": 2
+                }
+            ]
+        },
+        {
+            "id": "Q30",
+            "text": "2000 kg cotton cutting waste",
+            "coverage": [
+                "quantity",
+                "attribute-discrepancy"
+            ],
+            "extraction_status": "ok",
+            "latency_ms": 2594.25,
+            "returned": 100,
+            "reported": 10,
+            "strict_precision_at_5": 1,
+            "inclusive_precision_at_5": 1,
+            "missing_labels_in_top_5": 0,
+            "empty": false,
+            "results": [
+                {
+                    "rank": 1,
+                    "listing_id": 998,
+                    "listing_key": "L156",
+                    "section": "exact",
+                    "similarity": 0.5969249606132507,
+                    "title": "Cotton cutting waste bales lot 20",
+                    "label": 2
+                },
+                {
+                    "rank": 2,
+                    "listing_id": 993,
+                    "listing_key": "L151",
+                    "section": "exact",
+                    "similarity": 0.5886522531509399,
+                    "title": "Cotton cutting waste bales lot 15",
+                    "label": 2
+                },
+                {
+                    "rank": 3,
+                    "listing_id": 997,
+                    "listing_key": "L155",
+                    "section": "exact",
+                    "similarity": 0.5824842204144143,
+                    "title": "Cotton cutting waste bales lot 19",
+                    "label": 2
+                },
+                {
+                    "rank": 4,
+                    "listing_id": 994,
+                    "listing_key": "L152",
+                    "section": "exact",
+                    "similarity": 0.5774958385529625,
+                    "title": "Cotton cutting waste bales lot 16",
+                    "label": 2
+                },
+                {
+                    "rank": 5,
+                    "listing_id": 986,
+                    "listing_key": "L144",
+                    "section": "exact",
+                    "similarity": 0.550287127494812,
+                    "title": "Cotton cutting waste bales lot 8",
+                    "label": 2
+                },
+                {
+                    "rank": 6,
+                    "listing_id": 989,
+                    "listing_key": "L147",
+                    "section": "exact",
+                    "similarity": 0.5472304494839648,
+                    "title": "Cotton cutting waste bales lot 11",
+                    "label": 2
+                },
+                {
+                    "rank": 7,
+                    "listing_id": 848,
+                    "listing_key": "L06",
+                    "section": "exact",
+                    "similarity": 0.5423986265184171,
+                    "title": "Baled cotton cutting waste",
+                    "label": 2
+                },
+                {
+                    "rank": 8,
+                    "listing_id": 990,
+                    "listing_key": "L148",
+                    "section": "exact",
+                    "similarity": 0.5413486957550049,
+                    "title": "Cotton cutting waste bales lot 12",
+                    "label": 2
+                },
+                {
+                    "rank": 9,
+                    "listing_id": 981,
+                    "listing_key": "L139",
+                    "section": "exact",
+                    "similarity": 0.5374412536621094,
+                    "title": "Cotton cutting waste bales lot 3",
+                    "label": 2
+                },
+                {
+                    "rank": 10,
+                    "listing_id": 985,
+                    "listing_key": "L143",
+                    "section": "exact",
+                    "similarity": 0.5342118421666726,
+                    "title": "Cotton cutting waste bales lot 7",
+                    "label": 2
+                }
+            ]
+        }
+    ]
+}

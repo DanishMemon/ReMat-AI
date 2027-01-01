@@ -27,18 +27,61 @@ class MaterialMatchController extends Controller
         $allowedStatuses = ['suggested', 'accepted', 'rejected', 'expired'];
 
         $statusFilter = in_array($status, $allowedStatuses, true) ? $status : '';
+        $listingId = $this->ownedRecordId($request->query('listing_id'));
+        $requirementId = $this->ownedRecordId($request->query('requirement_id'));
+        $listingTitle = null;
+        $requirementTitle = null;
+
+        if ($listingId && $requirementId) {
+            abort(404);
+        }
+
+        if ($listingId) {
+            $listing = MaterialListing::query()->findOrFail($listingId);
+            abort_unless((int) $listing->business_profile_id === (int) $businessProfile->id, 404);
+            $listingTitle = $listing->title;
+        }
+
+        if ($requirementId) {
+            $requirement = MaterialRequirement::query()->findOrFail($requirementId);
+            abort_unless((int) $requirement->business_profile_id === (int) $businessProfile->id, 404);
+            $requirementTitle = $requirement->title;
+        }
+
+        $requirementQuery = $this->ownedRequirementMatchesQuery($businessProfile);
+        $listingQuery = $this->ownedListingMatchesQuery($businessProfile);
+
+        if ($listingId) {
+            $requirementQuery->whereRaw('1 = 0');
+            $listingQuery->where('material_listing_id', $listingId);
+        }
+
+        if ($requirementId) {
+            $listingQuery->whereRaw('1 = 0');
+            $requirementQuery->where('material_requirement_id', $requirementId);
+        }
+
         $requirementMatches = $this->paginatedMatches(
-            $this->ownedRequirementMatchesQuery($businessProfile),
+            $requirementQuery,
             $statusFilter,
             'requirement_page',
         );
         $listingMatches = $this->paginatedMatches(
-            $this->ownedListingMatchesQuery($businessProfile),
+            $listingQuery,
             $statusFilter,
             'listing_page',
         );
 
         $ownedMatches = $this->ownedMatchesQuery($businessProfile)->presentable();
+
+        if ($listingId) {
+            $ownedMatches->where('material_listing_id', $listingId);
+        }
+
+        if ($requirementId) {
+            $ownedMatches->where('material_requirement_id', $requirementId);
+        }
+
         $hasGenerated = $this->ownedMatchesQuery($businessProfile)->exists();
         $activeListingCount = MaterialListing::query()
             ->where('business_profile_id', $businessProfile->id)
@@ -54,6 +97,10 @@ class MaterialMatchController extends Controller
             'listingMatches' => $listingMatches,
             'filters' => [
                 'status' => $statusFilter,
+                'listing_id' => $listingId,
+                'requirement_id' => $requirementId,
+                'listing_title' => $listingTitle,
+                'requirement_title' => $requirementTitle,
             ],
             'counts' => [
                 'total' => (clone $ownedMatches)->count(),
@@ -112,9 +159,11 @@ class MaterialMatchController extends Controller
         $this->authorizeMatch($request, $materialMatch, 'view');
 
         $materialMatch->load([
-            'materialListing.businessProfile:id,business_name,city,country_code',
+            'materialListing.businessProfile:id,user_id,business_name,city,country_code,phone',
+            'materialListing.businessProfile.user:id,email',
             'materialListing.materialCategory:id,name,parent_id',
-            'materialRequirement.businessProfile:id,business_name,city,country_code',
+            'materialRequirement.businessProfile:id,user_id,business_name,city,country_code,phone',
+            'materialRequirement.businessProfile.user:id,email',
             'materialRequirement.materialCategory:id,name,parent_id',
             'feedback' => fn ($query) => $query->where('user_id', $request->user()->id),
         ]);
@@ -197,6 +246,7 @@ class MaterialMatchController extends Controller
         $listing = $materialMatch->materialListing;
         $requirement = $materialMatch->materialRequirement;
         $ownsListing = (int) $listing->business_profile_id === $profileId;
+        $counterpart = $ownsListing ? $requirement->businessProfile : $listing->businessProfile;
 
         return [
             'id' => $materialMatch->id,
@@ -210,6 +260,12 @@ class MaterialMatchController extends Controller
             'generated_at' => optional($materialMatch->generated_at)?->toIso8601String(),
             'explanation' => $materialMatch->explanation,
             'role' => $ownsListing ? 'listing_owner' : 'requirement_owner',
+            'counterpart' => [
+                'business_profile_id' => $counterpart?->id,
+                'business_name' => $counterpart?->business_name,
+                'phone' => $counterpart?->phone,
+                'email' => $counterpart?->user?->email,
+            ],
             'listing' => [
                 'id' => $listing->id,
                 'title' => $listing->title,
@@ -226,6 +282,8 @@ class MaterialMatchController extends Controller
                 'status' => $listing->status,
                 'category' => $listing->materialCategory?->name,
                 'business_name' => $listing->businessProfile?->business_name,
+                'featured_image_url' => $listing->featured_image_url,
+                'gallery_image_urls' => $listing->gallery_image_urls,
             ],
             'requirement' => [
                 'id' => $requirement->id,
@@ -242,6 +300,8 @@ class MaterialMatchController extends Controller
                 'status' => $requirement->status,
                 'category' => $requirement->materialCategory?->name,
                 'business_name' => $requirement->businessProfile?->business_name,
+                'featured_image_url' => $requirement->featured_image_url,
+                'gallery_image_urls' => $requirement->gallery_image_urls,
             ],
             'feedback' => $materialMatch->feedback->first()?->only(['feedback', 'comment']),
         ];
@@ -311,6 +371,15 @@ class MaterialMatchController extends Controller
         abort_unless($isParticipant, 404);
 
         $this->authorize($ability, $materialMatch);
+    }
+
+    private function ownedRecordId(mixed $value): ?int
+    {
+        if (! filled($value) || ! ctype_digit((string) $value)) {
+            return null;
+        }
+
+        return (int) $value;
     }
 
     private function businessProfile(Request $request): BusinessProfile

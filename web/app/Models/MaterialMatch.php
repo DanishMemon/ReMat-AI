@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'explanation',
     'status',
     'generated_at',
+    'notified_at',
 ])]
 class MaterialMatch extends Model
 {
@@ -39,6 +40,7 @@ class MaterialMatch extends Model
             'final_score' => 'decimal:5',
             'explanation' => 'array',
             'generated_at' => 'datetime',
+            'notified_at' => 'datetime',
         ];
     }
 

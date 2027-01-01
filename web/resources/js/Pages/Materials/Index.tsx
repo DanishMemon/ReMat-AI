@@ -1,5 +1,12 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import FeaturedImageThumb from '@/Components/FeaturedImageThumb';
 import Modal from '@/Components/Modal';
+import TableActionsMenu, {
+    ArchiveIcon,
+    EditIcon,
+    MatchesIcon,
+    ViewIcon,
+} from '@/Components/TableActionsMenu';
 import { Head, Link, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
 import FlashMessages from './FlashMessages';
@@ -22,9 +29,11 @@ type MaterialListing = {
     exchange_allowed: boolean;
     city: string;
     status: 'active' | 'reserved' | 'completed' | 'archived';
+    featured_image_url: string | null;
     available_from: string | null;
     available_until: string | null;
     material_category: MaterialCategory | null;
+    matches_count: number;
     created_at: string;
 };
 
@@ -364,12 +373,20 @@ export default function Index({ listings, categories, filters, counts }: Props) 
                                             className="transition hover:bg-[#FAF7F0]/70"
                                         >
                                             <td className="px-6 py-4">
-                                                <p className="font-medium text-[#493F35]">
-                                                    {listing.title}
-                                                </p>
-                                                <p className="mt-1 text-xs text-[#817969]">
-                                                    {listing.material_name}
-                                                </p>
+                                                <div className="flex items-center gap-3">
+                                                    <FeaturedImageThumb
+                                                        src={listing.featured_image_url}
+                                                        alt={listing.title}
+                                                    />
+                                                    <div>
+                                                        <p className="font-medium text-[#493F35]">
+                                                            {listing.title}
+                                                        </p>
+                                                        <p className="mt-1 text-xs text-[#817969]">
+                                                            {listing.material_name}
+                                                        </p>
+                                                    </div>
+                                                </div>
                                             </td>
 
                                             <td className="px-6 py-4 text-sm text-[#493F35]">
@@ -414,38 +431,40 @@ export default function Index({ listings, categories, filters, counts }: Props) 
                                                 </span>
                                             </td>
 
-                                            <td className="whitespace-nowrap px-6 py-4 text-sm">
-                                                <div className="flex gap-3">
-                                                    <Link
-                                                        href={route(
-                                                            'materials.show',
-                                                            listing.id,
-                                                        )}
-                                                        className="font-semibold text-[#355B3E] hover:text-[#78915D]"
-                                                    >
-                                                        View
-                                                    </Link>
-                                                    <Link
-                                                        href={route(
-                                                            'materials.edit',
-                                                            listing.id,
-                                                        )}
-                                                        className="font-semibold text-[#355B3E] hover:text-[#78915D]"
-                                                    >
-                                                        Edit
-                                                    </Link>
-                                                    {listing.status !== 'archived' && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                setListingToArchive(listing)
-                                                            }
-                                                            className="font-semibold text-[#875C49] hover:text-[#6F4B3B]"
-                                                        >
-                                                            Archive
-                                                        </button>
-                                                    )}
-                                                </div>
+                                            <td className="px-6 py-4 text-sm">
+                                                <TableActionsMenu
+                                                    label={`Actions for ${listing.title}`}
+                                                    actions={[
+                                                        {
+                                                            label: 'View',
+                                                            href: route('materials.show', listing.id),
+                                                            icon: <ViewIcon />,
+                                                        },
+                                                        {
+                                                            label: `View matches (${listing.matches_count ?? 0})`,
+                                                            href: route('matches.index', {
+                                                                listing_id: listing.id,
+                                                            }),
+                                                            icon: <MatchesIcon />,
+                                                        },
+                                                        {
+                                                            label: 'Edit',
+                                                            href: route('materials.edit', listing.id),
+                                                            icon: <EditIcon />,
+                                                        },
+                                                        ...(listing.status !== 'archived'
+                                                            ? [
+                                                                  {
+                                                                      label: 'Archive',
+                                                                      icon: <ArchiveIcon />,
+                                                                      tone: 'danger' as const,
+                                                                      onClick: () =>
+                                                                          setListingToArchive(listing),
+                                                                  },
+                                                              ]
+                                                            : []),
+                                                    ]}
+                                                />
                                             </td>
                                         </tr>
                                     ))}

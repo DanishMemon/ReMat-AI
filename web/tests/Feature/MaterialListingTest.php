@@ -8,6 +8,8 @@ use App\Models\MaterialListing;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -37,6 +39,7 @@ class MaterialListingTest extends TestCase
                 ->component('Materials/Index')
                 ->has('listings.data', 1)
                 ->where('listings.data.0.id', $listing->id)
+                ->where('listings.data.0.matches_count', 0)
                 ->where('counts.total', 1)
                 ->where('counts.active', 1)
             );
@@ -47,6 +50,21 @@ class MaterialListingTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Materials/Show')
                 ->where('listing.id', $listing->id)
+                ->where('listing.matches_count', 0)
+            );
+
+        $this->actingAs($user)
+            ->get(route('materials.edit', $listing))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Materials/Edit')
+                ->where('listing.id', $listing->id)
+                ->has('listing.condition')
+                ->has('listing.minimum_order_quantity')
+                ->has('listing.exchange_allowed')
+                ->has('listing.material_properties')
+                ->has('listing.available_from')
+                ->has('listing.address')
             );
     }
 
@@ -166,6 +184,10 @@ class MaterialListingTest extends TestCase
 
         $this->assertSame('Updated title', $listing->title);
         $this->assertSame($profile->id, $listing->business_profile_id);
+        $this->assertSame('Good', $listing->condition);
+        $this->assertSame('10.000', (string) $listing->minimum_order_quantity);
+        $this->assertFalse($listing->exchange_allowed);
+        $this->assertSame(['grade' => 'A'], $listing->material_properties);
     }
 
     public function test_another_business_cannot_update_or_archive_a_listing(): void
@@ -349,6 +371,103 @@ class MaterialListingTest extends TestCase
                 ->has('categories', 2)
                 ->where('categories.0.name', 'Cotton')
             );
+    }
+
+    public function test_business_can_upload_listing_featured_and_gallery_images(): void
+    {
+        Storage::fake('public');
+
+        [$user] = $this->businessUser();
+        $category = MaterialCategory::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('materials.store'), $this->validPayload([
+                'material_category_id' => $category->id,
+                'featured_image' => UploadedFile::fake()->image('featured.jpg'),
+                'gallery_images' => [
+                    UploadedFile::fake()->image('gallery-one.jpg'),
+                    UploadedFile::fake()->image('gallery-two.png'),
+                ],
+            ]))
+            ->assertSessionHas('success');
+
+        $listing = MaterialListing::query()->first();
+
+        $this->assertNotNull($listing);
+        $this->assertNotNull($listing->featured_image_path);
+        $this->assertCount(2, $listing->gallery_images);
+        Storage::disk('public')->assertExists($listing->featured_image_path);
+        Storage::disk('public')->assertExists($listing->gallery_images[0]);
+        Storage::disk('public')->assertExists($listing->gallery_images[1]);
+
+        $this->actingAs($user)
+            ->get(route('materials.show', $listing))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('listing.featured_image_url', $listing->featured_image_url)
+                ->has('listing.gallery_image_urls', 2)
+            );
+    }
+
+    public function test_listing_image_upload_rejects_non_images(): void
+    {
+        Storage::fake('public');
+
+        [$user] = $this->businessUser();
+        $category = MaterialCategory::factory()->create();
+
+        $this->actingAs($user)
+            ->from(route('materials.create'))
+            ->post(route('materials.store'), $this->validPayload([
+                'material_category_id' => $category->id,
+                'featured_image' => UploadedFile::fake()->create('notes.pdf', 120, 'application/pdf'),
+            ]))
+            ->assertRedirect(route('materials.create'))
+            ->assertSessionHasErrors('featured_image');
+    }
+
+    public function test_business_can_replace_and_remove_listing_images(): void
+    {
+        Storage::fake('public');
+
+        [$user, $profile] = $this->businessUser();
+        $listing = MaterialListing::factory()->create([
+            'business_profile_id' => $profile->id,
+        ]);
+
+        $featured = UploadedFile::fake()->image('old.jpg')->store('listings/'.$listing->id, 'public');
+        $gallery = UploadedFile::fake()->image('keep.jpg')->store('listings/'.$listing->id, 'public');
+        $listing->forceFill([
+            'featured_image_path' => $featured,
+            'gallery_images' => [$gallery],
+        ])->save();
+
+        $this->actingAs($user)
+            ->put(route('materials.update', $listing), $this->validPayload([
+                'material_category_id' => $listing->material_category_id,
+                'featured_image' => UploadedFile::fake()->image('new.jpg'),
+                'remove_gallery_images' => [$gallery],
+            ]))
+            ->assertSessionHas('success');
+
+        $listing->refresh();
+
+        $this->assertNotSame($featured, $listing->featured_image_path);
+        Storage::disk('public')->assertMissing($featured);
+        Storage::disk('public')->assertMissing($gallery);
+        Storage::disk('public')->assertExists($listing->featured_image_path);
+        $this->assertNull($listing->gallery_images);
+
+        $this->actingAs($user)
+            ->put(route('materials.update', $listing), $this->validPayload([
+                'material_category_id' => $listing->material_category_id,
+                'remove_featured_image' => true,
+            ]))
+            ->assertSessionHas('success');
+
+        $listing->refresh();
+
+        $this->assertNull($listing->featured_image_path);
     }
 
     public function test_admin_cannot_access_business_listing_management(): void

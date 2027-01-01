@@ -1,4 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import TableActionsMenu, { ViewIcon } from '@/Components/TableActionsMenu';
 import { Head, Link, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
 import FlashMessages from '../Materials/FlashMessages';
@@ -49,7 +50,13 @@ const emptyMatches: PaginatedMatches = {
 type Props = {
     requirementMatches: PaginatedMatches;
     listingMatches: PaginatedMatches;
-    filters: { status: string };
+    filters: {
+        status: string;
+        listing_id: number | null;
+        requirement_id: number | null;
+        listing_title: string | null;
+        requirement_title: string | null;
+    };
     counts: { total: number; suggested: number };
     generation: {
         has_generated: boolean;
@@ -173,12 +180,16 @@ function MatchTable({
                                         {formatDate(match.generated_at)}
                                     </td>
                                     <td className="px-6 py-4 text-sm">
-                                        <Link
-                                            href={route('matches.show', match.id)}
-                                            className="font-semibold text-[#355B3E] hover:text-[#78915D]"
-                                        >
-                                            View
-                                        </Link>
+                                        <TableActionsMenu
+                                            label={`Actions for match ${match.id}`}
+                                            actions={[
+                                                {
+                                                    label: 'View',
+                                                    href: route('matches.show', match.id),
+                                                    icon: <ViewIcon />,
+                                                },
+                                            ]}
+                                        />
                                     </td>
                                 </tr>
                             ))}
@@ -226,14 +237,18 @@ export default function Index({
     const [status, setStatus] = useState(filters.status ?? '');
     const [generating, setGenerating] = useState(false);
 
+    const scoped = Boolean(filters.listing_id || filters.requirement_id);
+    const scopedTitle = filters.listing_title ?? filters.requirement_title;
+    const filterQuery = {
+        status: status || undefined,
+        listing_id: filters.listing_id || undefined,
+        requirement_id: filters.requirement_id || undefined,
+    };
+
     const applyFilters = (event?: FormEvent) => {
         event?.preventDefault();
 
-        router.get(
-            route('matches.index'),
-            { status: status || undefined },
-            { preserveState: true, replace: true },
-        );
+        router.get(route('matches.index'), filterQuery, { preserveState: true, replace: true });
     };
 
     const generateMatches = () => {
@@ -281,10 +296,18 @@ export default function Index({
                             Matches
                         </h1>
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#817969]">
-                            Review matches retrieved from listing and requirement
-                            embeddings. Scores are ranking estimates, not a guarantee
-                            that a transaction will succeed.
+                            {scoped && scopedTitle
+                                ? `Showing matches for ${scopedTitle}. Scores are ranking estimates, not a guarantee that a transaction will succeed.`
+                                : 'Review matches retrieved from listing and requirement embeddings. Scores are ranking estimates, not a guarantee that a transaction will succeed.'}
                         </p>
+                        {scoped && (
+                            <Link
+                                href={route('matches.index')}
+                                className="mt-3 inline-flex text-sm font-semibold text-[#355B3E] hover:text-[#78915D]"
+                            >
+                                Show all matches
+                            </Link>
+                        )}
                     </div>
 
                     <button
@@ -342,21 +365,25 @@ export default function Index({
                     </form>
                 </section>
 
-                <MatchTable
-                    title="Matches for your requirements"
-                    description="Listings from other businesses that ranked near your material requirements."
-                    matches={requirementMatches}
-                    emptyTitle={requirementEmptyTitle}
-                    emptyDescription={emptyDescription}
-                />
+                {!filters.listing_id && (
+                    <MatchTable
+                        title="Matches for your requirements"
+                        description="Listings from other businesses that ranked near your material requirements."
+                        matches={requirementMatches}
+                        emptyTitle={requirementEmptyTitle}
+                        emptyDescription={emptyDescription}
+                    />
+                )}
 
-                <MatchTable
-                    title="Matches for your listings"
-                    description="Requirements from other businesses that ranked near your material listings."
-                    matches={listingMatches}
-                    emptyTitle={listingEmptyTitle}
-                    emptyDescription={emptyDescription}
-                />
+                {!filters.requirement_id && (
+                    <MatchTable
+                        title="Matches for your listings"
+                        description="Requirements from other businesses that ranked near your material listings."
+                        matches={listingMatches}
+                        emptyTitle={listingEmptyTitle}
+                        emptyDescription={emptyDescription}
+                    />
+                )}
             </div>
         </AuthenticatedLayout>
     );

@@ -1,4 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import MaterialImageGallery from '@/Components/MaterialImageGallery';
 import Modal from '@/Components/Modal';
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
@@ -31,7 +32,10 @@ type MaterialListing = {
     available_from: string | null;
     available_until: string | null;
     status: 'active' | 'reserved' | 'completed' | 'archived';
+    featured_image_url: string | null;
+    gallery_image_urls: { path: string; url: string }[];
     material_category: MaterialCategory | null;
+    matches_count: number;
     created_at: string;
     updated_at: string;
 };
@@ -111,6 +115,12 @@ export default function Show({ listing }: Props) {
 
                     <div className="flex flex-wrap gap-2">
                         <Link
+                            href={route('matches.index', { listing_id: listing.id })}
+                            className="inline-flex items-center rounded-lg border border-[#E6DCC8] bg-white px-4 py-2.5 text-sm font-semibold text-[#355B3E] transition hover:bg-[#FAF7F0]"
+                        >
+                            View matches ({listing.matches_count ?? 0})
+                        </Link>
+                        <Link
                             href={route('materials.edit', listing.id)}
                             className="inline-flex items-center rounded-lg bg-[#355B3E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#29482F]"
                         >
@@ -139,6 +149,12 @@ export default function Show({ listing }: Props) {
                             {listing.material_category?.name ?? 'Uncategorized'}
                         </span>
                     </div>
+
+                    <MaterialImageGallery
+                        featuredImageUrl={listing.featured_image_url}
+                        galleryImages={listing.gallery_image_urls}
+                        title={listing.title}
+                    />
 
                     <p className="text-sm leading-6 text-[#493F35]">{listing.description}</p>
 

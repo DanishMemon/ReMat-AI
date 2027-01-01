@@ -91,6 +91,12 @@ class MaterialListingRequest extends FormRequest
             'available_from' => ['nullable', 'date'],
             'available_until' => ['nullable', 'date', 'after_or_equal:available_from'],
             'status' => ['nullable', Rule::in($this->allowedStatuses())],
+            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'gallery_images' => ['nullable', 'array', 'max:8'],
+            'gallery_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'remove_featured_image' => ['nullable', 'boolean'],
+            'remove_gallery_images' => ['nullable', 'array'],
+            'remove_gallery_images.*' => ['string'],
         ];
     }
 
@@ -122,6 +128,16 @@ class MaterialListingRequest extends FormRequest
                     'material_properties',
                     'Material properties must be a JSON object of named attributes.'
                 );
+            }
+
+            $listing = $this->route('materialListing');
+            $existing = $listing instanceof MaterialListing ? ($listing->gallery_images ?? []) : [];
+            $remove = $this->input('remove_gallery_images', []);
+            $kept = count(array_diff($existing, is_array($remove) ? $remove : []));
+            $incoming = count($this->file('gallery_images', []) ?? []);
+
+            if ($kept + $incoming > 8) {
+                $validator->errors()->add('gallery_images', 'A gallery can include up to 8 images.');
             }
         });
     }

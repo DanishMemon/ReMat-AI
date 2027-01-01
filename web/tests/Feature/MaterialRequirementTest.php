@@ -8,6 +8,8 @@ use App\Models\MaterialRequirement;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -37,6 +39,7 @@ class MaterialRequirementTest extends TestCase
                 ->component('Requirements/Index')
                 ->has('requirements.data', 1)
                 ->where('requirements.data.0.id', $requirement->id)
+                ->where('requirements.data.0.matches_count', 0)
                 ->where('counts.total', 1)
                 ->where('counts.active', 1)
             );
@@ -47,6 +50,7 @@ class MaterialRequirementTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Requirements/Show')
                 ->where('requirement.id', $requirement->id)
+                ->where('requirement.matches_count', 0)
             );
     }
 
@@ -375,6 +379,40 @@ class MaterialRequirementTest extends TestCase
                 ->component('Dashboard')
                 ->where('requirementCounts.active', 1)
                 ->where('requirementCounts.total', 2)
+            );
+    }
+
+    public function test_business_can_upload_requirement_featured_and_gallery_images(): void
+    {
+        Storage::fake('public');
+
+        [$user] = $this->businessUser();
+        $category = MaterialCategory::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('requirements.store'), $this->validPayload([
+                'material_category_id' => $category->id,
+                'featured_image' => UploadedFile::fake()->image('featured.webp'),
+                'gallery_images' => [
+                    UploadedFile::fake()->image('gallery.jpg'),
+                ],
+            ]))
+            ->assertSessionHas('success');
+
+        $requirement = MaterialRequirement::query()->first();
+
+        $this->assertNotNull($requirement);
+        $this->assertNotNull($requirement->featured_image_path);
+        $this->assertCount(1, $requirement->gallery_images);
+        Storage::disk('public')->assertExists($requirement->featured_image_path);
+        Storage::disk('public')->assertExists($requirement->gallery_images[0]);
+
+        $this->actingAs($user)
+            ->get(route('requirements.show', $requirement))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('requirement.featured_image_url', $requirement->featured_image_url)
+                ->has('requirement.gallery_image_urls', 1)
             );
     }
 

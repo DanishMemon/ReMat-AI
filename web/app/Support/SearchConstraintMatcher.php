@@ -15,6 +15,7 @@ class SearchConstraintMatcher
     public function partition(Collection $listings, array $constraints): array
     {
         $hard = collect($constraints)
+            ->only(self::COMPARED_FIELDS)
             ->filter(fn (array $constraint) => ($constraint['strength'] ?? null) === 'hard' && $constraint['value'] !== null);
 
         if ($hard->isEmpty()) {
@@ -42,18 +43,28 @@ class SearchConstraintMatcher
     }
 
     /**
+     * @var list<string>
+     */
+    private const COMPARED_FIELDS = [
+        'material',
+        'quantity',
+        'max_price',
+        'location',
+    ];
+
+    /**
      * @param  array<string, array{value: mixed, strength: string}>  $constraints
      */
     private function meetsHardConstraints(MaterialListing $listing, array $constraints): bool
     {
-        foreach (SearchConstraintExtractor::FIELDS as $field) {
+        foreach (self::COMPARED_FIELDS as $field) {
             $constraint = $constraints[$field] ?? null;
 
             if (! is_array($constraint) || ($constraint['strength'] ?? null) !== 'hard' || $constraint['value'] === null) {
                 continue;
             }
 
-            if (! $this->passes($listing, $field, $constraint['value'], $constraints)) {
+            if (! $this->passes($listing, $field, $constraint['value'])) {
                 return false;
             }
         }
@@ -61,20 +72,13 @@ class SearchConstraintMatcher
         return true;
     }
 
-    /**
-     * @param  array<string, array{value: mixed, strength: string}>  $constraints
-     */
-    private function passes(MaterialListing $listing, string $field, mixed $value, array $constraints): bool
+    private function passes(MaterialListing $listing, string $field, mixed $value): bool
     {
         return match ($field) {
             'material' => $this->materialMatches($listing, (string) $value),
-            'quantity' => $this->quantityMatches($listing, (float) $value, $constraints),
-            'unit' => $this->unitMatches($listing, (string) $value, $constraints),
-            'max_price' => $this->priceMatches($listing, (float) $value, $constraints),
-            'currency' => $this->currencyMatches($listing, (string) $value),
-            'price_basis' => true,
-            'condition' => strcasecmp((string) $listing->condition, (string) $value) === 0,
-            'location' => strcasecmp((string) $listing->city, (string) $value) === 0,
+            'quantity' => $this->quantityMatches($listing, (float) $value),
+            'max_price' => $this->priceMatches($listing, (float) $value),
+            'location' => $this->locationMatches($listing, (string) $value),
             default => false,
         };
     }
@@ -82,12 +86,13 @@ class SearchConstraintMatcher
     private function materialMatches(MaterialListing $listing, string $material): bool
     {
         $listing->loadMissing('materialCategory');
-        $haystack = mb_strtolower(implode(' ', array_filter([
+        $haystack = $this->normalizeMaterialText(implode(' ', array_filter([
             $listing->title,
             $listing->material_name,
             $listing->materialCategory?->name,
+            $listing->unit,
         ])));
-        $tokens = preg_split('/\s+/', mb_strtolower($material)) ?: [];
+        $tokens = preg_split('/\s+/', $this->normalizeMaterialText($material)) ?: [];
 
         foreach ($tokens as $token) {
             if ($token !== '' && ! str_contains($haystack, $token)) {
@@ -98,89 +103,86 @@ class SearchConstraintMatcher
         return $tokens !== [];
     }
 
-    /**
-     * @param  array<string, array{value: mixed, strength: string}>  $constraints
-     */
-    private function quantityMatches(MaterialListing $listing, float $quantity, array $constraints): bool
+    private function normalizeMaterialText(string $text): string
     {
-        $unit = $this->hardValue($constraints, 'unit');
+        $words = preg_split('/[^a-z0-9]+/', mb_strtolower($text)) ?: [];
+        $normalized = [];
 
-        if (! is_string($unit) || $listing->quantity === null || $listing->unit === null) {
-            return false;
-        }
-
-        $available = MaterialMatchCompatibility::convertQuantity((float) $listing->quantity, (string) $listing->unit, $unit);
-
-        return $available !== null && $available + 0.000001 >= $quantity;
-    }
-
-    /**
-     * @param  array<string, array{value: mixed, strength: string}>  $constraints
-     */
-    private function unitMatches(MaterialListing $listing, string $unit, array $constraints): bool
-    {
-        if ($this->hardValue($constraints, 'quantity') !== null) {
-            return true;
-        }
-
-        return MaterialMatchCompatibility::unitsAreCompatible($listing->unit, $unit);
-    }
-
-    /**
-     * @param  array<string, array{value: mixed, strength: string}>  $constraints
-     */
-    private function priceMatches(MaterialListing $listing, float $maxPrice, array $constraints): bool
-    {
-        $basis = $this->hardValue($constraints, 'price_basis');
-        $currency = $this->hardValue($constraints, 'currency');
-
-        if (! is_string($currency) || $listing->price_per_unit === null) {
-            return false;
-        }
-
-        if (strcasecmp((string) $listing->currency, $currency) !== 0) {
-            return false;
-        }
-
-        if ($basis === 'total') {
-            if ($listing->quantity === null) {
-                return false;
+        foreach ($words as $word) {
+            if ($word === '') {
+                continue;
             }
 
-            return ((float) $listing->quantity * (float) $listing->price_per_unit) <= $maxPrice;
+            $normalized[] = $this->singularizeMaterialWord($word);
         }
 
-        $unit = $this->hardValue($constraints, 'unit');
-
-        if (! is_string($unit)) {
-            return $basis !== 'per_unit' && (float) $listing->price_per_unit <= $maxPrice;
-        }
-
-        $price = MaterialMatchCompatibility::convertPricePerUnit(
-            (float) $listing->price_per_unit,
-            (string) $listing->unit,
-            $unit,
-        );
-
-        return $price !== null && $price <= $maxPrice;
+        return implode(' ', $normalized);
     }
 
-    private function currencyMatches(MaterialListing $listing, string $currency): bool
+    private function singularizeMaterialWord(string $word): string
     {
-        return strcasecmp((string) $listing->currency, $currency) === 0;
-    }
+        $aliases = [
+            'rolls' => 'roll',
+            'sheets' => 'sheet',
+            'bags' => 'bag',
+            'pieces' => 'piece',
+            'kilos' => 'kg',
+            'kilograms' => 'kg',
+            'metres' => 'm',
+            'meters' => 'm',
+        ];
 
-    /**
-     * @param  array<string, array{value: mixed, strength: string}>  $constraints
-     */
-    private function hardValue(array $constraints, string $field): mixed
-    {
-        $constraint = $constraints[$field] ?? null;
-
-        if (! is_array($constraint) || ($constraint['strength'] ?? null) !== 'hard') {
-            return null;
+        if (isset($aliases[$word])) {
+            return $aliases[$word];
         }
 
-        return $constraint['value'];
+        if (strlen($word) > 3 && str_ends_with($word, 's') && ! str_ends_with($word, 'ss')) {
+            return substr($word, 0, -1);
+        }
+
+        return $word;
+    }
+
+    private function locationMatches(MaterialListing $listing, string $location): bool
+    {
+        $city = $this->normalizeLocation((string) $listing->city);
+        $extracted = $this->normalizeLocation($location);
+
+        if ($city === '' || $extracted === '') {
+            return false;
+        }
+
+        return $this->locationContains($extracted, $city)
+            || $this->locationContains($city, $extracted);
+    }
+
+    private function normalizeLocation(string $value): string
+    {
+        $normalized = preg_replace('/[^a-z0-9]+/', ' ', mb_strtolower($value)) ?? '';
+
+        return trim(preg_replace('/\s+/', ' ', $normalized) ?? '');
+    }
+
+    private function locationContains(string $haystack, string $needle): bool
+    {
+        return str_contains(' '.$haystack.' ', ' '.$needle.' ');
+    }
+
+    private function quantityMatches(MaterialListing $listing, float $quantity): bool
+    {
+        if ($listing->quantity === null) {
+            return false;
+        }
+
+        return (float) $listing->quantity + 0.000001 >= $quantity;
+    }
+
+    private function priceMatches(MaterialListing $listing, float $maxPrice): bool
+    {
+        if ($listing->price_per_unit === null) {
+            return false;
+        }
+
+        return (float) $listing->price_per_unit <= $maxPrice;
     }
 }

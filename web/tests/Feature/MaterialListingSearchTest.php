@@ -9,10 +9,12 @@ use App\Models\User;
 use App\Support\EmbeddingClient;
 use App\Support\ListingEmbedder;
 use App\Support\MaterialEmbeddingText;
-use Illuminate\Http\Client\ConnectionException;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -21,12 +23,12 @@ class MaterialListingSearchTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * @var (\Closure(\Illuminate\Http\Client\Request): mixed)|null
+     * @var (\Closure(Request): mixed)|null
      */
     private $embeddingFake = null;
 
     /**
-     * @var (\Closure(\Illuminate\Http\Client\Request): mixed)|null
+     * @var (\Closure(Request): mixed)|null
      */
     private $geminiFake = null;
 
@@ -203,8 +205,39 @@ class MaterialListingSearchTest extends TestCase
                 ->where('results.0.business_profile.business_name', $sellerProfile->business_name)
                 ->where('results.0.business_profile.phone', $sellerProfile->phone)
                 ->where('results.0.business_profile.email', $sellerUser->email)
+                ->where('results.0.featured_image_url', null)
                 ->where('results.1.id', $steel->id)
                 ->where('results.1.is_own', false)
+            );
+    }
+
+    public function test_search_results_include_the_listing_featured_image(): void
+    {
+        Storage::fake('public');
+
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create(['name' => 'Cotton']);
+        $listing = $this->searchListing($sellerProfile->id, $category, [
+            'title' => 'Surplus cotton greige fabric rolls',
+            'material_name' => 'Cotton greige fabric',
+            'description' => 'Unused cotton greige fabric rolls from weaving.',
+        ]);
+        $path = UploadedFile::fake()->image('featured.jpg')->store('listings/'.$listing->id, 'public');
+        $listing->forceFill(['featured_image_path' => $path])->save();
+        $this->storeVector($listing, $this->axisVector(0));
+
+        $client = \Mockery::mock(EmbeddingClient::class);
+        $client->shouldReceive('health')->andReturn(true);
+        $client->shouldReceive('embed')->andReturn([$this->axisVector(0)]);
+        $this->app->instance(EmbeddingClient::class, $client);
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => 'cotton fabric']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('results.0.id', $listing->id)
+                ->where('results.0.featured_image_url', $listing->fresh()->featured_image_url)
             );
     }
 
@@ -443,6 +476,47 @@ class MaterialListingSearchTest extends TestCase
                 ->where('meetingRequirements.0.id', $enough->id)
                 ->has('otherRelevant', 1)
                 ->where('otherRelevant.0.id', $near->id)
+            );
+    }
+
+    public function test_search_treats_paper_rolls_as_a_match_for_a_kraft_paper_roll_listing(): void
+    {
+        [$user] = $this->businessUser();
+        [, $sellerProfile] = $this->businessUser();
+        $paper = MaterialCategory::factory()->create(['name' => 'Paper']);
+        $polyester = MaterialCategory::factory()->create(['name' => 'Polyester']);
+
+        $kraft = $this->searchListing($sellerProfile->id, $paper, [
+            'title' => 'Kraft paper roll surplus',
+            'material_name' => 'Kraft paper',
+            'quantity' => 36,
+            'unit' => 'roll',
+            'city' => 'Islamabad',
+        ]);
+        $fabric = $this->searchListing($sellerProfile->id, $polyester, [
+            'title' => 'Polyester fabric roll surplus',
+            'material_name' => 'Polyester fabric',
+            'quantity' => 18,
+            'unit' => 'roll',
+            'city' => 'Karachi',
+        ]);
+
+        $this->storeVector($kraft, $this->axisVector(0));
+        $this->storeVector($fabric, $this->similarityVector(0.46));
+        $this->mockEmbedding($this->axisVector(0));
+        $this->fakeGemini($this->constraintPayload([
+            'material' => ['value' => 'paper rolls', 'strength' => 'hard'],
+            'unit' => ['value' => 'roll', 'strength' => 'hard'],
+        ]));
+
+        $this->actingAs($user)
+            ->get(route('materials.search', ['q' => 'paper rolls']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('meetingRequirements', 1)
+                ->where('meetingRequirements.0.id', $kraft->id)
+                ->has('otherRelevant', 1)
+                ->where('otherRelevant.0.id', $fabric->id)
             );
     }
 

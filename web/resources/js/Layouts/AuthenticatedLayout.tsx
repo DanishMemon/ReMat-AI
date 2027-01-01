@@ -175,16 +175,6 @@ export default function AuthenticatedLayout({
                     })}
                 </nav>
 
-                <div className="m-4 rounded-xl border border-white/10 bg-white/[0.06] p-4">
-                    <div className="flex items-center gap-2 text-sm font-semibold">
-                        <Icon name="leaf" size={17} />
-                        Circular by design
-                    </div>
-                    <p className="mt-2 text-xs leading-5 text-white/60">
-                        Turn surplus materials into new opportunities.
-                    </p>
-                </div>
-
                 <div className="border-t border-white/10 p-4">
                     <Link
                         href={route('profile.edit')}

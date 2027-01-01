@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Exceptions\EmbeddingServiceUnavailableException;
 use App\Models\BusinessProfile;
 use App\Models\MaterialCategory;
 use App\Models\MaterialListing;
@@ -144,9 +145,7 @@ class MaterialMatchTest extends TestCase
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($buyerProfile, $category);
 
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
+        $match = $this->storedMatch($listing, $requirement, [
             'status' => 'accepted',
             'final_score' => 0.5,
         ]);
@@ -182,10 +181,9 @@ class MaterialMatchTest extends TestCase
         $this->storeVector($closeListing, $this->axisVector(0), MaterialEmbeddingText::forListing($closeListing->fresh('materialCategory')));
         $this->storeVector($farListing, $this->axisVector(1), MaterialEmbeddingText::forListing($farListing->fresh('materialCategory')));
 
-        $unseen = MaterialMatch::factory()->create([
-            'material_listing_id' => $farListing->id,
-            'material_requirement_id' => $requirement->id,
+        $unseen = $this->storedMatch($farListing, $requirement, [
             'status' => 'suggested',
+            'semantic_similarity' => 0.41,
             'final_score' => 0.41,
         ]);
 
@@ -235,9 +233,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($buyerProfile, $category);
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
+        $match = $this->storedMatch($listing, $requirement, [
             'status' => 'suggested',
         ]);
 
@@ -320,6 +316,8 @@ class MaterialMatchTest extends TestCase
             MaterialEmbeddingText::forListing($weakListing->fresh('materialCategory')),
         );
 
+        MaterialMatch::query()->delete();
+
         $this->actingAs($buyer)->post(route('matches.generate'));
 
         $this->assertSame(10, MaterialMatch::query()->count());
@@ -335,9 +333,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($buyerProfile, $category);
-        $weakMatch = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
+        $weakMatch = $this->storedMatch($listing, $requirement, [
             'status' => 'suggested',
             'semantic_similarity' => 0.32,
             'final_score' => 0.32,
@@ -373,9 +369,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($buyerProfile, $category);
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
+        $match = $this->storedMatch($listing, $requirement, [
             'status' => 'suggested',
         ]);
 
@@ -398,6 +392,91 @@ class MaterialMatchTest extends TestCase
             );
     }
 
+    public function test_matches_index_can_be_filtered_to_one_listing_or_requirement(): void
+    {
+        [$buyer, $buyerProfile] = $this->businessUser();
+        [$seller, $sellerProfile] = $this->businessUser();
+        [, $otherProfile] = $this->businessUser();
+        $category = MaterialCategory::factory()->create();
+        $listing = $this->compatibleListing($sellerProfile, $category, ['title' => 'Seller cotton']);
+        $otherListing = $this->compatibleListing($sellerProfile, $category, [
+            'title' => 'Seller steel scrap',
+            'material_name' => 'Steel scrap',
+        ]);
+        $requirement = $this->compatibleRequirement($buyerProfile, $category, ['title' => 'Buyer cotton']);
+        $otherRequirement = $this->compatibleRequirement($buyerProfile, $category, [
+            'title' => 'Buyer steel scrap',
+            'material_name' => 'Steel scrap',
+        ]);
+        $foreignListing = $this->compatibleListing($otherProfile, $category);
+        $this->storedMatch($listing, $requirement);
+        $otherMatch = $this->storedMatch($otherListing, $otherRequirement);
+        $listingMatchCount = MaterialMatch::query()
+            ->presentable()
+            ->where('material_listing_id', $listing->id)
+            ->count();
+        $requirementMatchCount = MaterialMatch::query()
+            ->presentable()
+            ->where('material_requirement_id', $requirement->id)
+            ->count();
+
+        $this->actingAs($seller)
+            ->get(route('matches.index', ['listing_id' => $listing->id]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('filters.listing_id', $listing->id)
+                ->where('filters.listing_title', 'Seller cotton')
+                ->has('listingMatches.data', $listingMatchCount)
+                ->where('listingMatches.data.0.material_listing.id', $listing->id)
+                ->has('requirementMatches.data', 0)
+                ->where('counts.total', $listingMatchCount)
+                ->where('listingMatches.data', fn ($matches) => collect($matches)->every(
+                    fn ($match) => (int) $match['material_listing']['id'] === $listing->id
+                        && (int) $match['id'] !== $otherMatch->id
+                ))
+            );
+
+        $this->actingAs($buyer)
+            ->get(route('matches.index', ['requirement_id' => $requirement->id]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('filters.requirement_id', $requirement->id)
+                ->where('filters.requirement_title', 'Buyer cotton')
+                ->has('requirementMatches.data', $requirementMatchCount)
+                ->where('requirementMatches.data.0.material_requirement.id', $requirement->id)
+                ->has('listingMatches.data', 0)
+                ->where('counts.total', $requirementMatchCount)
+                ->where('requirementMatches.data', fn ($matches) => collect($matches)->every(
+                    fn ($match) => (int) $match['material_requirement']['id'] === $requirement->id
+                        && (int) $match['id'] !== $otherMatch->id
+                ))
+            );
+
+        $this->actingAs($seller)
+            ->get(route('matches.index', ['listing_id' => $foreignListing->id]))
+            ->assertNotFound();
+    }
+
+    public function test_match_show_includes_the_other_business_contact_details(): void
+    {
+        [$buyer, $buyerProfile] = $this->businessUser();
+        [$seller, $sellerProfile] = $this->businessUser();
+        $sellerProfile->update(['phone' => '03001234567']);
+        $category = MaterialCategory::factory()->create();
+        $listing = $this->compatibleListing($sellerProfile, $category);
+        $requirement = $this->compatibleRequirement($buyerProfile, $category);
+        $match = $this->storedMatch($listing, $requirement);
+
+        $this->actingAs($buyer)
+            ->get(route('matches.show', $match))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('match.counterpart.business_profile_id', $sellerProfile->id)
+                ->where('match.counterpart.phone', '03001234567')
+                ->where('match.counterpart.email', $seller->email)
+            );
+    }
+
     public function test_embedding_failure_during_generation_leaves_existing_matches_unchanged(): void
     {
         [$buyer, $buyerProfile] = $this->businessUser();
@@ -405,9 +484,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($buyerProfile, $category);
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
+        $match = $this->storedMatch($listing, $requirement, [
             'final_score' => 0.66,
             'status' => 'suggested',
         ]);
@@ -421,7 +498,7 @@ class MaterialMatchTest extends TestCase
 
         $client = \Mockery::mock(EmbeddingClient::class);
         $client->shouldReceive('health')->once()->andReturn(true);
-        $client->shouldReceive('embed')->andThrow(new \App\Exceptions\EmbeddingServiceUnavailableException('The embedding service is unavailable.'));
+        $client->shouldReceive('embed')->andThrow(new EmbeddingServiceUnavailableException('The embedding service is unavailable.'));
         $this->app->instance(EmbeddingClient::class, $client);
 
         $this->actingAs($buyer)
@@ -443,10 +520,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($ownerProfile, $category);
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
-        ]);
+        $match = $this->storedMatch($listing, $requirement);
 
         $this->actingAs($other)->get(route('matches.show', $match))->assertNotFound();
         $this->actingAs($other)->patch(route('matches.accept', $match))->assertNotFound();
@@ -463,10 +537,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($ownerProfile, $category);
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
-        ]);
+        $match = $this->storedMatch($listing, $requirement);
 
         $this->actingAs($owner)
             ->from(route('matches.show', $match))
@@ -501,9 +572,7 @@ class MaterialMatchTest extends TestCase
         $category = MaterialCategory::factory()->create();
         $listing = $this->compatibleListing($sellerProfile, $category);
         $requirement = $this->compatibleRequirement($buyerProfile, $category);
-        $match = MaterialMatch::factory()->create([
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
+        $match = $this->storedMatch($listing, $requirement, [
             'final_score' => 0.77,
             'status' => 'suggested',
         ]);
@@ -550,6 +619,35 @@ class MaterialMatchTest extends TestCase
                 ->has('requirementMatches.data', 0)
                 ->has('listingMatches.data', 0)
             );
+    }
+
+    /**
+     * @param  array<string, mixed>  $overrides
+     */
+    private function storedMatch(
+        MaterialListing $listing,
+        MaterialRequirement $requirement,
+        array $overrides = [],
+    ): MaterialMatch {
+        $match = MaterialMatch::query()->firstOrNew([
+            'material_listing_id' => $listing->id,
+            'material_requirement_id' => $requirement->id,
+        ]);
+
+        $match->fill(array_merge([
+            'semantic_similarity' => 0.8,
+            'compatibility_score' => 0.9,
+            'location_score' => 0.7,
+            'price_score' => 0.85,
+            'final_score' => 0.82,
+            'explanation' => [
+                'summary' => 'Factory match for tests.',
+            ],
+            'status' => 'suggested',
+            'generated_at' => now(),
+        ], $overrides))->save();
+
+        return $match->fresh();
     }
 
     private function fakeEmbeddingService(): void

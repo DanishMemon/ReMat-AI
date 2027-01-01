@@ -4,10 +4,13 @@ namespace App\Support;
 
 use App\Exceptions\EmbeddingServiceUnavailableException;
 use App\Exceptions\MatchingServiceUnavailableException;
+use App\Jobs\SendNewMatchEmails;
 use App\Models\BusinessProfile;
 use App\Models\MaterialListing;
 use App\Models\MaterialMatch;
 use App\Models\MaterialRequirement;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -17,6 +20,8 @@ class MatchGenerator
         private readonly MaterialMatchRules $rules,
         private readonly EmbeddingClient $embeddings,
         private readonly MatchScorer $scorer,
+        private readonly SearchConstraintExtractor $extractor,
+        private readonly SearchConstraintMatcher $constraintMatcher,
     ) {}
 
     /**
@@ -54,8 +59,11 @@ class MatchGenerator
             }
 
             $this->ensureCorpusEmbeddings($businessProfile, $listingId, $requirementId);
+            $this->ensureCorpusExtractions($businessProfile, $listingId, $requirementId);
 
-            return DB::transaction(function () use ($businessProfile, $listingId, $requirementId, $started) {
+            $createdMatchIds = [];
+
+            $metrics = DB::transaction(function () use ($businessProfile, $listingId, $requirementId, $started, &$createdMatchIds) {
                 $pairs = $this->candidatePairs($businessProfile, $listingId, $requirementId);
 
                 $metrics = [
@@ -71,10 +79,13 @@ class MatchGenerator
 
                 foreach ($pairs as $pair) {
                     [$listing, $requirement, $retrievalSimilarity] = $pair;
+                    $listing->refresh();
+                    $requirement->refresh();
                     $evaluation = $this->rules->evaluate($listing, $requirement);
 
-                    if (! $evaluation['compatible']) {
+                    if (! $evaluation['compatible'] || ! $this->meetsSavedConstraints($listing, $requirement)) {
                         $metrics['rejected_by_hard_constraints']++;
+
                         continue;
                     }
 
@@ -90,7 +101,7 @@ class MatchGenerator
 
                     $metrics['semantic_similarities'][] = $retrievalSimilarity;
                     $finalScore = $this->scorer->clamp($retrievalSimilarity);
-                    $result = $this->persistMatch(
+                    [$result, $matchId] = $this->persistMatch(
                         $listing,
                         $requirement,
                         $judgment,
@@ -98,12 +109,22 @@ class MatchGenerator
                         $finalScore,
                     );
                     $metrics[$result]++;
+
+                    if ($result === 'matches_generated' && $matchId) {
+                        $createdMatchIds[] = $matchId;
+                    }
                 }
 
                 $metrics['duration_ms'] = (int) ((hrtime(true) - $started) / 1_000_000);
 
                 return $metrics;
             });
+
+            foreach (array_unique($createdMatchIds) as $matchId) {
+                SendNewMatchEmails::dispatch($matchId);
+            }
+
+            return $metrics;
         } catch (EmbeddingServiceUnavailableException $exception) {
             throw new MatchingServiceUnavailableException(
                 'The embedding service is unavailable. Existing matches were left unchanged.',
@@ -179,6 +200,52 @@ class MatchGenerator
             ->get();
 
         $this->ensureRecordEmbeddings($listings, $requirements);
+    }
+
+    private function ensureCorpusExtractions(
+        BusinessProfile $businessProfile,
+        ?int $listingId,
+        ?int $requirementId,
+    ): void {
+        $listings = MaterialListing::query()
+            ->where('status', 'active')
+            ->when($listingId, fn ($query) => $query->where(function ($inner) use ($businessProfile, $listingId) {
+                $inner->whereKey($listingId)
+                    ->orWhere('business_profile_id', '!=', $businessProfile->id);
+            }))
+            ->with('materialCategory')
+            ->get();
+
+        $requirements = MaterialRequirement::query()
+            ->where('status', 'active')
+            ->when($requirementId, fn ($query) => $query->where(function ($inner) use ($businessProfile, $requirementId) {
+                $inner->whereKey($requirementId)
+                    ->orWhere('business_profile_id', '!=', $businessProfile->id);
+            }))
+            ->with('materialCategory')
+            ->get();
+
+        foreach ($listings as $listing) {
+            $this->extractor->syncListing($listing);
+        }
+
+        foreach ($requirements as $requirement) {
+            $this->extractor->syncRequirement($requirement);
+        }
+    }
+
+    private function meetsSavedConstraints(MaterialListing $listing, MaterialRequirement $requirement): bool
+    {
+        if ($requirement->extraction_status !== 'ok' || ! is_array($requirement->extracted_constraints)) {
+            return true;
+        }
+
+        $partition = $this->constraintMatcher->partition(
+            collect([$listing]),
+            $requirement->extracted_constraints,
+        );
+
+        return $partition['meeting']->isNotEmpty();
     }
 
     /**
@@ -292,8 +359,8 @@ class MatchGenerator
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, MaterialListing>  $listings
-     * @param  \Illuminate\Support\Collection<int, MaterialRequirement>  $requirements
+     * @param  Collection<int, MaterialListing>  $listings
+     * @param  Collection<int, MaterialRequirement>  $requirements
      */
     private function ensureRecordEmbeddings($listings, $requirements): void
     {
@@ -331,7 +398,7 @@ class MatchGenerator
                     'embedding_model' => $model,
                     'embedding_content_hash' => $hash,
                     'embedded_at' => now(),
-                ])->save();
+                ])->saveQuietly();
             }
         }
     }
@@ -359,7 +426,7 @@ class MatchGenerator
         array $judgment,
         float $retrievalSimilarity,
         float $finalScore,
-    ): string {
+    ): array {
         $existing = MaterialMatch::query()
             ->where('material_listing_id', $listing->id)
             ->where('material_requirement_id', $requirement->id)
@@ -378,21 +445,30 @@ class MatchGenerator
 
         if ($existing) {
             if (in_array($existing->status, ['accepted', 'rejected'], true)) {
-                return 'matches_preserved';
+                return ['matches_preserved', $existing->id];
             }
 
             $existing->fill($payload + ['status' => 'suggested'])->save();
 
-            return 'matches_updated';
+            return ['matches_updated', $existing->id];
         }
 
-        MaterialMatch::query()->create($payload + [
-            'material_listing_id' => $listing->id,
-            'material_requirement_id' => $requirement->id,
-            'status' => 'suggested',
-        ]);
+        try {
+            $match = MaterialMatch::query()->create($payload + [
+                'material_listing_id' => $listing->id,
+                'material_requirement_id' => $requirement->id,
+                'status' => 'suggested',
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            $existing = MaterialMatch::query()
+                ->where('material_listing_id', $listing->id)
+                ->where('material_requirement_id', $requirement->id)
+                ->first();
 
-        return 'matches_generated';
+            return ['matches_preserved', $existing?->id];
+        }
+
+        return ['matches_generated', $match->id];
     }
 
     /**

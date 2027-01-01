@@ -1,3 +1,4 @@
+import ImageUploadFields, { GalleryImage } from '@/Components/ImageUploadFields';
 import { FormEvent } from 'react';
 import { Link, useForm } from '@inertiajs/react';
 
@@ -17,6 +18,10 @@ export type MaterialRequirementFormData = {
     max_price_per_unit: string;
     city: string;
     status: 'active' | 'fulfilled' | 'cancelled' | 'archived';
+    featured_image: File | null;
+    gallery_images: File[];
+    remove_featured_image: boolean;
+    remove_gallery_images: string[];
 };
 
 type RequirementRecord = {
@@ -29,6 +34,8 @@ type RequirementRecord = {
     max_price_per_unit: string | number | null;
     city: string;
     status: 'active' | 'fulfilled' | 'cancelled' | 'archived';
+    featured_image_url?: string | null;
+    gallery_image_urls?: GalleryImage[];
 };
 
 type Defaults = {
@@ -132,7 +139,7 @@ export default function MaterialRequirementForm({
     method,
     action,
 }: Props) {
-    const { data, setData, post, put, processing, errors, transform } =
+    const { data, setData, post, processing, errors, transform } =
         useForm<MaterialRequirementFormData>({
             material_category_id: requirement?.material_category_id
                 ? String(requirement.material_category_id)
@@ -145,6 +152,10 @@ export default function MaterialRequirementForm({
             max_price_per_unit: stringifyValue(requirement?.max_price_per_unit),
             city: requirement?.city ?? defaults?.city ?? '',
             status: requirement?.status ?? 'active',
+            featured_image: null,
+            gallery_images: [],
+            remove_featured_image: false,
+            remove_gallery_images: [],
         });
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -152,17 +163,13 @@ export default function MaterialRequirementForm({
 
         transform((form) => ({
             ...form,
+            ...(method === 'put' ? { _method: 'put' } : {}),
             material_category_id: form.material_category_id
                 ? Number(form.material_category_id)
                 : '',
         }));
 
-        if (method === 'put') {
-            put(action);
-            return;
-        }
-
-        post(action);
+        post(action, { forceFormData: true });
     };
 
     return (
@@ -173,6 +180,27 @@ export default function MaterialRequirementForm({
                     requirement, and a category can be added later.
                 </div>
             )}
+
+            <ImageUploadFields
+                featuredImageUrl={requirement?.featured_image_url}
+                galleryImages={requirement?.gallery_image_urls}
+                featuredImage={data.featured_image}
+                galleryFiles={data.gallery_images}
+                removeFeatured={data.remove_featured_image}
+                removeGallery={data.remove_gallery_images}
+                errors={errors as Record<string, string | undefined>}
+                onFeaturedChange={(file) => setData('featured_image', file)}
+                onGalleryChange={(files) => setData('gallery_images', files)}
+                onRemoveFeatured={(value) => setData('remove_featured_image', value)}
+                onToggleRemoveGallery={(path) =>
+                    setData(
+                        'remove_gallery_images',
+                        data.remove_gallery_images.includes(path)
+                            ? data.remove_gallery_images.filter((item) => item !== path)
+                            : [...data.remove_gallery_images, path],
+                    )
+                }
+            />
 
             <section className="rounded-2xl border border-[#E6DCC8] bg-white p-5 shadow-sm sm:p-7">
                 <div className="mb-6 border-b border-[#EEE8DC] pb-4">

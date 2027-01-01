@@ -1,5 +1,12 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import FeaturedImageThumb from '@/Components/FeaturedImageThumb';
 import Modal from '@/Components/Modal';
+import TableActionsMenu, {
+    CancelIcon,
+    EditIcon,
+    MatchesIcon,
+    ViewIcon,
+} from '@/Components/TableActionsMenu';
 import { Head, Link, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
 import FlashMessages from '../Materials/FlashMessages';
@@ -23,7 +30,9 @@ type MaterialRequirement = {
     city: string;
     needed_by: string | null;
     status: 'active' | 'fulfilled' | 'cancelled' | 'archived';
+    featured_image_url: string | null;
     material_category: MaterialCategory | null;
+    matches_count: number;
 };
 
 type PaginatedRequirements = {
@@ -331,12 +340,20 @@ export default function Index({ requirements, categories, filters, counts }: Pro
                                             className="transition hover:bg-[#FAF7F0]/70"
                                         >
                                             <td className="px-6 py-4">
-                                                <p className="font-medium text-[#493F35]">
-                                                    {requirement.title}
-                                                </p>
-                                                <p className="mt-1 text-xs text-[#817969]">
-                                                    {requirement.material_name ?? '—'}
-                                                </p>
+                                                <div className="flex items-center gap-3">
+                                                    <FeaturedImageThumb
+                                                        src={requirement.featured_image_url}
+                                                        alt={requirement.title}
+                                                    />
+                                                    <div>
+                                                        <p className="font-medium text-[#493F35]">
+                                                            {requirement.title}
+                                                        </p>
+                                                        <p className="mt-1 text-xs text-[#817969]">
+                                                            {requirement.material_name ?? '—'}
+                                                        </p>
+                                                    </div>
+                                                </div>
                                             </td>
                                             <td className="px-6 py-4 text-sm text-[#493F35]">
                                                 {requirement.material_category?.name ??
@@ -371,41 +388,53 @@ export default function Index({ requirements, categories, filters, counts }: Pro
                                                     {requirement.status}
                                                 </span>
                                             </td>
-                                            <td className="whitespace-nowrap px-6 py-4 text-sm">
-                                                <div className="flex gap-3">
-                                                    <Link
-                                                        href={route(
-                                                            'requirements.show',
-                                                            requirement.id,
-                                                        )}
-                                                        className="font-semibold text-[#355B3E] hover:text-[#78915D]"
-                                                    >
-                                                        View
-                                                    </Link>
-                                                    {(requirement.status === 'active' ||
-                                                        requirement.status === 'fulfilled') && (
-                                                        <Link
-                                                            href={route(
-                                                                'requirements.edit',
+                                            <td className="px-6 py-4 text-sm">
+                                                <TableActionsMenu
+                                                    label={`Actions for ${requirement.title}`}
+                                                    actions={[
+                                                        {
+                                                            label: 'View',
+                                                            href: route(
+                                                                'requirements.show',
                                                                 requirement.id,
-                                                            )}
-                                                            className="font-semibold text-[#355B3E] hover:text-[#78915D]"
-                                                        >
-                                                            Edit
-                                                        </Link>
-                                                    )}
-                                                    {requirement.status === 'active' && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                setRequirementToCancel(requirement)
-                                                            }
-                                                            className="font-semibold text-[#875C49] hover:text-[#6F4B3B]"
-                                                        >
-                                                            Cancel
-                                                        </button>
-                                                    )}
-                                                </div>
+                                                            ),
+                                                            icon: <ViewIcon />,
+                                                        },
+                                                        {
+                                                            label: `View matches (${requirement.matches_count ?? 0})`,
+                                                            href: route('matches.index', {
+                                                                requirement_id: requirement.id,
+                                                            }),
+                                                            icon: <MatchesIcon />,
+                                                        },
+                                                        ...(requirement.status === 'active' ||
+                                                        requirement.status === 'fulfilled'
+                                                            ? [
+                                                                  {
+                                                                      label: 'Edit',
+                                                                      href: route(
+                                                                          'requirements.edit',
+                                                                          requirement.id,
+                                                                      ),
+                                                                      icon: <EditIcon />,
+                                                                  },
+                                                              ]
+                                                            : []),
+                                                        ...(requirement.status === 'active'
+                                                            ? [
+                                                                  {
+                                                                      label: 'Cancel',
+                                                                      icon: <CancelIcon />,
+                                                                      tone: 'danger' as const,
+                                                                      onClick: () =>
+                                                                          setRequirementToCancel(
+                                                                              requirement,
+                                                                          ),
+                                                                  },
+                                                              ]
+                                                            : []),
+                                                    ]}
+                                                />
                                             </td>
                                         </tr>
                                     ))}

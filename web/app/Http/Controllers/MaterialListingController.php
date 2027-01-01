@@ -9,8 +9,10 @@ use App\Models\BusinessProfile;
 use App\Models\MaterialCategory;
 use App\Models\MaterialListing;
 use App\Support\ListingSearch;
+use App\Support\MaterialImageStore;
 use App\Support\SearchConstraintExtractor;
 use App\Support\SearchConstraintMatcher;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -31,7 +33,10 @@ class MaterialListingController extends Controller
 
         $listingsQuery = MaterialListing::query()
             ->where('business_profile_id', $businessProfile->id)
-            ->with('materialCategory:id,name,parent_id');
+            ->with('materialCategory:id,name,parent_id')
+            ->withCount([
+                'materialMatches as matches_count' => fn ($query) => $query->presentable(),
+            ]);
 
         if ($search !== '') {
             $term = '%'.$search.'%';
@@ -131,7 +136,7 @@ class MaterialListingController extends Controller
             'otherRelevant' => $otherRelevant,
             'extraction' => $extraction,
             'error' => $error,
-            'disclaimer' => 'Search includes active marketplace listings, including your own. A result is not a match with another business. Explicit requirements are checked against the listing record. Other relevant materials only include listings above the similarity cutoff.',
+            'disclaimer' => '',
         ]);
     }
 
@@ -147,18 +152,19 @@ class MaterialListingController extends Controller
         ]);
     }
 
-    public function store(MaterialListingRequest $request): RedirectResponse
+    public function store(MaterialListingRequest $request, MaterialImageStore $images): RedirectResponse
     {
         $this->authorize('create', MaterialListing::class);
 
         $businessProfile = $this->businessProfile($request);
-        $validated = $request->validated();
+        $validated = $this->listingAttributes($request);
         $validated['business_profile_id'] = $businessProfile->id;
         $validated['status'] = $validated['status'] ?? 'active';
         $validated['country_code'] = $validated['country_code'] ?? 'PK';
         $validated['currency'] = $validated['currency'] ?? 'PKR';
 
         $listing = MaterialListing::query()->create($validated);
+        $images->sync($listing, $request, 'listings');
 
         return redirect()
             ->route('materials.show', $listing)
@@ -170,6 +176,9 @@ class MaterialListingController extends Controller
         $this->authorizeOwnedListing($request, $materialListing, 'view');
 
         $materialListing->load('materialCategory:id,name,parent_id');
+        $materialListing->loadCount([
+            'materialMatches as matches_count' => fn ($query) => $query->presentable(),
+        ]);
 
         return Inertia::render('Materials/Show', [
             'listing' => $materialListing,
@@ -188,14 +197,15 @@ class MaterialListingController extends Controller
         ]);
     }
 
-    public function update(MaterialListingRequest $request, MaterialListing $materialListing): RedirectResponse
+    public function update(MaterialListingRequest $request, MaterialListing $materialListing, MaterialImageStore $images): RedirectResponse
     {
         $this->authorizeOwnedListing($request, $materialListing, 'update');
 
-        $validated = $request->validated();
+        $validated = $this->listingAttributes($request);
         unset($validated['business_profile_id']);
 
         $materialListing->update($validated);
+        $images->sync($materialListing, $request, 'listings');
 
         return redirect()
             ->route('materials.show', $materialListing)
@@ -217,6 +227,23 @@ class MaterialListingController extends Controller
         return redirect()
             ->route('materials.index')
             ->with('success', 'Material listing archived successfully.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function listingAttributes(MaterialListingRequest $request): array
+    {
+        $validated = $request->validated();
+
+        unset(
+            $validated['featured_image'],
+            $validated['gallery_images'],
+            $validated['remove_featured_image'],
+            $validated['remove_gallery_images'],
+        );
+
+        return $validated;
     }
 
     private function businessProfile(Request $request): BusinessProfile
@@ -241,7 +268,7 @@ class MaterialListingController extends Controller
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Collection<int, MaterialCategory>
+     * @return Collection<int, MaterialCategory>
      */
     private function categories()
     {
@@ -270,6 +297,7 @@ class MaterialListingController extends Controller
             'available_from' => $listing->available_from?->toDateString(),
             'available_until' => $listing->available_until?->toDateString(),
             'status' => $listing->status,
+            'featured_image_url' => $listing->featured_image_url,
             'similarity' => $listing->similarity,
             'is_own' => (int) $listing->business_profile_id === $businessProfileId,
             'material_category' => $listing->materialCategory,

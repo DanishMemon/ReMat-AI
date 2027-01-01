@@ -1,0 +1,301 @@
+query_id,query,rank,section,listing_id,listing_key,title,similarity,label,strict_precision_at_5,inclusive_precision_at_5,latency_ms
+Q01,"cotton fabric",1,exact,855,L13,"Cotton knitted fabric rolls",0.58198995912255,2,1,1,3983.05
+Q01,"cotton fabric",2,exact,844,L02,"Cotton greige fabric surplus",0.57601257705614,2,1,1,3983.05
+Q01,"cotton fabric",3,exact,939,L97,"Cotton knitted fabric rolls lot 5",0.55697273528901,2,1,1,3983.05
+Q01,"cotton fabric",4,exact,845,L03,"Finished cotton fabric rolls",0.55456700595814,2,1,1,3983.05
+Q01,"cotton fabric",5,exact,940,L98,"Cotton knitted fabric rolls lot 6",0.53916486864299,2,1,1,3983.05
+Q01,"cotton fabric",6,exact,843,L01,"Cotton greige fabric rolls",0.5374882221222,2,1,1,3983.05
+Q01,"cotton fabric",7,exact,921,L79,"Finished cotton fabric rolls lot 5",0.53379660441916,2,1,1,3983.05
+Q01,"cotton fabric",8,exact,858,L16,"Polycotton fabric rolls",0.53332522312849,1,1,1,3983.05
+Q01,"cotton fabric",9,exact,897,L55,"Cotton fabric short rolls",0.53304895561642,2,1,1,3983.05
+Q01,"cotton fabric",10,exact,912,L70,"Cotton greige fabric rolls lot 10",0.53109695951397,2,1,1,3983.05
+Q02,"coton fabric",1,exact,964,L122,"Polycotton fabric rolls lot 6",0.46229270325347,1,0.6,1,1349.66
+Q02,"coton fabric",2,exact,940,L98,"Cotton knitted fabric rolls lot 6",0.45617088936741,2,0.6,1,1349.66
+Q02,"coton fabric",3,exact,912,L70,"Cotton greige fabric rolls lot 10",0.43840463070787,2,0.6,1,1349.66
+Q02,"coton fabric",4,exact,926,L84,"Finished cotton fabric rolls lot 10",0.43626669429143,2,0.6,1,1349.66
+Q02,"coton fabric",5,exact,858,L16,"Polycotton fabric rolls",0.43437332306067,1,0.6,1,1349.66
+Q02,"coton fabric",6,exact,965,L123,"Polycotton fabric rolls lot 7",0.43435229044814,1,0.6,1,1349.66
+Q02,"coton fabric",7,exact,855,L13,"Cotton knitted fabric rolls",0.43355028029377,2,0.6,1,1349.66
+Q02,"coton fabric",8,exact,908,L66,"Cotton greige fabric rolls lot 6",0.42422998854756,2,0.6,1,1349.66
+Q02,"coton fabric",9,exact,959,L117,"Polycotton fabric rolls lot 1",0.42416931102642,1,0.6,1,1349.66
+Q02,"coton fabric",10,exact,922,L80,"Finished cotton fabric rolls lot 6",0.42312565904107,2,0.6,1,1349.66
+Q03,"cotton cloth rolls",1,exact,856,L14,"Surplus cotton cloth rolls",0.66329636166383,2,1,1,2748.25
+Q03,"cotton cloth rolls",2,exact,951,L109,"Surplus cotton cloth rolls lot 9",0.62663346171082,2,1,1,2748.25
+Q03,"cotton cloth rolls",3,exact,947,L105,"Surplus cotton cloth rolls lot 5",0.61960865913655,2,1,1,2748.25
+Q03,"cotton cloth rolls",4,exact,952,L110,"Surplus cotton cloth rolls lot 10",0.61885585245061,2,1,1,2748.25
+Q03,"cotton cloth rolls",5,exact,950,L108,"Surplus cotton cloth rolls lot 8",0.60574324744175,2,1,1,2748.25
+Q03,"cotton cloth rolls",6,exact,943,L101,"Surplus cotton cloth rolls lot 1",0.60464842929388,2,1,1,2748.25
+Q03,"cotton cloth rolls",7,exact,949,L107,"Surplus cotton cloth rolls lot 7",0.59704307922593,2,1,1,2748.25
+Q03,"cotton cloth rolls",8,exact,945,L103,"Surplus cotton cloth rolls lot 3",0.59465056013917,2,1,1,2748.25
+Q03,"cotton cloth rolls",9,exact,944,L102,"Surplus cotton cloth rolls lot 2",0.59439389126319,2,1,1,2748.25
+Q03,"cotton cloth rolls",10,exact,946,L104,"Surplus cotton cloth rolls lot 4",0.59373165946399,2,1,1,2748.25
+Q04,"1000 kg cotton cutting waste",1,exact,998,L156,"Cotton cutting waste bales lot 20",0.59756740346149,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",2,exact,993,L151,"Cotton cutting waste bales lot 15",0.59725912825709,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",3,exact,988,L146,"Cotton cutting waste bales lot 10",0.59358620643616,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",4,exact,994,L152,"Cotton cutting waste bales lot 16",0.58769958165889,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",5,exact,997,L155,"Cotton cutting waste bales lot 19",0.58151513338089,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",6,exact,990,L148,"Cotton cutting waste bales lot 12",0.5555808213007,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",7,exact,989,L147,"Cotton cutting waste bales lot 11",0.55535870130554,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",8,exact,985,L143,"Cotton cutting waste bales lot 7",0.55343180257895,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",9,exact,992,L150,"Cotton cutting waste bales lot 14",0.5522569622534,2,1,1,1396.9
+Q04,"1000 kg cotton cutting waste",10,exact,986,L144,"Cotton cutting waste bales lot 8",0.55191519547014,2,1,1,1396.9
+Q05,"cotton fabric in Lahore",1,exact,927,L85,"Finished cotton fabric rolls lot 11",0.64851816603433,2,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",2,exact,917,L75,"Finished cotton fabric rolls lot 1",0.63422123977885,2,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",3,exact,959,L117,"Polycotton fabric rolls lot 1",0.62251218423175,1,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",4,exact,913,L71,"Cotton greige fabric rolls lot 11",0.62228121227864,2,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",5,exact,903,L61,"Cotton greige fabric rolls lot 1",0.61688973802985,2,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",6,exact,935,L93,"Cotton knitted fabric rolls lot 1",0.61688669819315,2,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",7,relevant,1033,L191,"Silk fabric remnants lot 1",0.69282096624374,0,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",8,relevant,989,L147,"Cotton cutting waste bales lot 11",0.65445264253303,0,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",9,relevant,1036,L194,"Silk fabric remnants lot 4",0.65202295780182,0,0.8,1,2009.49
+Q05,"cotton fabric in Lahore",10,relevant,999,L157,"Recycled cotton fibre bales lot 1",0.6413989640533,0,0.8,1,2009.49
+Q06,"cotton fabric under 300 PKR",1,exact,844,L02,"Cotton greige fabric surplus",0.49601212143898,2,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",2,exact,929,L87,"Finished cotton fabric rolls lot 13",0.49560475349426,2,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",3,exact,964,L122,"Polycotton fabric rolls lot 6",0.49433636665344,1,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",4,exact,961,L119,"Polycotton fabric rolls lot 3",0.49415279907444,1,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",5,exact,932,L90,"Finished cotton fabric rolls lot 16",0.48813587427139,2,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",6,exact,915,L73,"Cotton greige fabric rolls lot 13",0.48443552851677,2,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",7,exact,911,L69,"Cotton greige fabric rolls lot 9",0.47899121046066,2,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",8,exact,908,L66,"Cotton greige fabric rolls lot 6",0.47876283653004,2,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",9,exact,966,L124,"Polycotton fabric rolls lot 8",0.47730231285095,1,0.6,1,1660
+Q06,"cotton fabric under 300 PKR",10,relevant,867,L25,"PP woven sack scrap",0.55803203582764,0,0.6,1,1660
+Q07,"paper rolls",1,exact,872,L30,"Kraft paper rolls",0.62970227003098,2,1,1,1639.75
+Q07,"paper rolls",2,exact,1145,L303,"Kraft paper rolls lot 9",0.62854151385528,2,1,1,1639.75
+Q07,"paper rolls",3,exact,1146,L304,"Kraft paper rolls lot 10",0.62736638621292,2,1,1,1639.75
+Q07,"paper rolls",4,exact,1148,L306,"Kraft paper rolls lot 12",0.61877646334312,2,1,1,1639.75
+Q07,"paper rolls",5,exact,1149,L307,"Kraft paper rolls lot 13",0.61734812052868,2,1,1,1639.75
+Q07,"paper rolls",6,exact,1143,L301,"Kraft paper rolls lot 7",0.60322936754052,2,1,1,1639.75
+Q07,"paper rolls",7,exact,1144,L302,"Kraft paper rolls lot 8",0.60058616392777,2,1,1,1639.75
+Q07,"paper rolls",8,exact,877,L35,"Kraft paper rolls premium lot",0.59998111725079,2,1,1,1639.75
+Q07,"paper rolls",9,exact,1151,L309,"Kraft paper rolls lot 15",0.59832782775262,2,1,1,1639.75
+Q07,"paper rolls",10,exact,1147,L305,"Kraft paper rolls lot 11",0.5974060536977,2,1,1,1639.75
+Q08,"kraft paper",1,exact,872,L30,"Kraft paper rolls",0.6163524389267,2,1,1,1890.78
+Q08,"kraft paper",2,exact,873,L31,"Kraft paper sheets",0.61508120028713,2,1,1,1890.78
+Q08,"kraft paper",3,exact,871,L29,"Kraft paper roll surplus",0.58389994001985,2,1,1,1890.78
+Q08,"kraft paper",4,exact,1146,L304,"Kraft paper rolls lot 10",0.57320567529168,2,1,1,1890.78
+Q08,"kraft paper",5,exact,877,L35,"Kraft paper rolls premium lot",0.55044584865024,2,1,1,1890.78
+Q08,"kraft paper",6,exact,1162,L320,"Kraft paper sheets lot 10",0.54510154513689,2,1,1,1890.78
+Q08,"kraft paper",7,exact,1145,L303,"Kraft paper rolls lot 9",0.54464345638234,2,1,1,1890.78
+Q08,"kraft paper",8,exact,1143,L301,"Kraft paper rolls lot 7",0.53917893533832,2,1,1,1890.78
+Q08,"kraft paper",9,exact,1161,L319,"Kraft paper sheets lot 9",0.53771182669927,2,1,1,1890.78
+Q08,"kraft paper",10,exact,1152,L310,"Kraft paper rolls lot 16",0.53349417048762,2,1,1,1890.78
+Q09,"PET flakes in Karachi",1,exact,1068,L226,"Clear PET bottle flakes lot 6",0.70763083054836,2,1,1,2344.57
+Q09,"PET flakes in Karachi",2,exact,1074,L232,"Clear PET bottle flakes lot 12",0.70636540651321,2,1,1,2344.57
+Q09,"PET flakes in Karachi",3,exact,1065,L223,"Clear PET bottle flakes lot 3",0.70301592350006,2,1,1,2344.57
+Q09,"PET flakes in Karachi",4,exact,1066,L224,"Clear PET bottle flakes lot 4",0.69727446726783,2,1,1,2344.57
+Q09,"PET flakes in Karachi",5,exact,1067,L225,"Clear PET bottle flakes lot 5",0.69438101682776,2,1,1,2344.57
+Q09,"PET flakes in Karachi",6,exact,1070,L228,"Clear PET bottle flakes lot 8",0.69156416108822,2,1,1,2344.57
+Q09,"PET flakes in Karachi",7,exact,1069,L227,"Clear PET bottle flakes lot 7",0.6914689540863,2,1,1,2344.57
+Q09,"PET flakes in Karachi",8,exact,1084,L242,"Clear PET bottle flakes lot 22",0.68978065252304,2,1,1,2344.57
+Q09,"PET flakes in Karachi",9,exact,1063,L221,"Clear PET bottle flakes lot 1",0.68386173248291,2,1,1,2344.57
+Q09,"PET flakes in Karachi",10,exact,1064,L222,"Clear PET bottle flakes lot 2",0.68064345832804,2,1,1,2344.57
+Q10,"HDPE regrind",1,exact,899,L57,"HDPE drum regrind",0.60735996917725,2,1,1,4786.9
+Q10,"HDPE regrind",2,exact,865,L23,"Washed HDPE drum regrind",0.59500488072605,2,1,1,4786.9
+Q10,"HDPE regrind",3,exact,1104,L262,"HDPE drum regrind lot 10",0.58871384926356,2,1,1,4786.9
+Q10,"HDPE regrind",4,exact,1101,L259,"HDPE drum regrind lot 7",0.57312705676991,2,1,1,4786.9
+Q10,"HDPE regrind",5,exact,1095,L253,"HDPE drum regrind lot 1",0.55465259822294,2,1,1,4786.9
+Q10,"HDPE regrind",6,exact,1102,L260,"HDPE drum regrind lot 8",0.55304541867701,2,1,1,4786.9
+Q10,"HDPE regrind",7,exact,1097,L255,"HDPE drum regrind lot 3",0.55255949497223,2,1,1,4786.9
+Q10,"HDPE regrind",8,exact,1100,L258,"HDPE drum regrind lot 6",0.55231532142667,2,1,1,4786.9
+Q10,"HDPE regrind",9,exact,1103,L261,"HDPE drum regrind lot 9",0.55226540565491,2,1,1,4786.9
+Q10,"HDPE regrind",10,exact,1096,L254,"HDPE drum regrind lot 2",0.54842877388,2,1,1,4786.9
+Q11,"stainless steel offcuts",1,exact,902,L60,"Stainless steel offcuts mixed",0.65748564511709,2,1,1,1268.3
+Q11,"stainless steel offcuts",2,exact,879,L37,"Stainless steel sheet offcuts",0.60218756172805,2,1,1,1268.3
+Q11,"stainless steel offcuts",3,exact,1204,L362,"Stainless steel sheet offcuts lot 10",0.54609369682149,2,1,1,1268.3
+Q11,"stainless steel offcuts",4,exact,1206,L364,"Stainless steel sheet offcuts lot 12",0.54010790108348,2,1,1,1268.3
+Q11,"stainless steel offcuts",5,exact,1200,L358,"Stainless steel sheet offcuts lot 6",0.5381988562227,2,1,1,1268.3
+Q11,"stainless steel offcuts",6,exact,1203,L361,"Stainless steel sheet offcuts lot 9",0.52986237228737,2,1,1,1268.3
+Q11,"stainless steel offcuts",7,exact,1195,L353,"Stainless steel sheet offcuts lot 1",0.52858528324453,2,1,1,1268.3
+Q11,"stainless steel offcuts",8,exact,1201,L359,"Stainless steel sheet offcuts lot 7",0.52676734168724,2,1,1,1268.3
+Q11,"stainless steel offcuts",9,exact,1199,L357,"Stainless steel sheet offcuts lot 5",0.52163234224127,2,1,1,1268.3
+Q11,"stainless steel offcuts",10,exact,1196,L354,"Stainless steel sheet offcuts lot 2",0.5178316522937,2,1,1,1268.3
+Q12,"aluminum scrap",1,exact,882,L40,"Aluminum scrap pieces",0.67791084414987,2,1,1,8277.13
+Q12,"aluminum scrap",2,exact,1239,L397,"Aluminum scrap pieces lot 1",0.64484387636185,2,1,1,8277.13
+Q12,"aluminum scrap",3,exact,1248,L406,"Aluminum scrap pieces lot 10",0.63988427640387,2,1,1,8277.13
+Q12,"aluminum scrap",4,exact,1247,L405,"Aluminum scrap pieces lot 9",0.63727488295586,2,1,1,8277.13
+Q12,"aluminum scrap",5,exact,1240,L398,"Aluminum scrap pieces lot 2",0.63596220994221,2,1,1,8277.13
+Q12,"aluminum scrap",6,exact,1246,L404,"Aluminum scrap pieces lot 8",0.63443922996521,2,1,1,8277.13
+Q12,"aluminum scrap",7,exact,1242,L400,"Aluminum scrap pieces lot 4",0.62200624549277,2,1,1,8277.13
+Q12,"aluminum scrap",8,exact,1245,L403,"Aluminum scrap pieces lot 7",0.61412712251382,2,1,1,8277.13
+Q12,"aluminum scrap",9,exact,1241,L399,"Aluminum scrap pieces lot 3",0.61284723205285,2,1,1,8277.13
+Q12,"aluminum scrap",10,exact,1243,L401,"Aluminum scrap pieces lot 5",0.60249917477379,2,1,1,8277.13
+Q13,"leather offcuts",1,exact,888,L46,"Leather offcuts small lot",0.64071249961853,2,1,1,1397.82
+Q13,"leather offcuts",2,exact,887,L45,"Chrome-tanned leather offcuts",0.63662560959902,2,1,1,1397.82
+Q13,"leather offcuts",3,exact,1279,L437,"Chrome-tanned leather offcuts lot 15",0.59735888242722,2,1,1,1397.82
+Q13,"leather offcuts",4,exact,1276,L434,"Chrome-tanned leather offcuts lot 12",0.59498592645014,2,1,1,1397.82
+Q13,"leather offcuts",5,exact,1282,L440,"Chrome-tanned leather offcuts lot 18",0.58924812078476,2,1,1,1397.82
+Q13,"leather offcuts",6,exact,1273,L431,"Chrome-tanned leather offcuts lot 9",0.58491625875734,2,1,1,1397.82
+Q13,"leather offcuts",7,exact,1281,L439,"Chrome-tanned leather offcuts lot 17",0.58255926266666,2,1,1,1397.82
+Q13,"leather offcuts",8,exact,1277,L435,"Chrome-tanned leather offcuts lot 13",0.56489776791361,2,1,1,1397.82
+Q13,"leather offcuts",9,exact,1274,L432,"Chrome-tanned leather offcuts lot 10",0.56442972633662,2,1,1,1397.82
+Q13,"leather offcuts",10,exact,1275,L433,"Chrome-tanned leather offcuts lot 11",0.55775480773988,2,1,1,1397.82
+Q14,"wooden pallets",1,exact,893,L51,"Wooden pallets small lot",0.6985502243042,2,1,1,1601.27
+Q14,"wooden pallets",2,exact,892,L50,"Used wooden export pallets",0.67829561233521,2,1,1,1601.27
+Q14,"wooden pallets",3,exact,1318,L476,"Wooden pallets lot 10",0.67183339595795,2,1,1,1601.27
+Q14,"wooden pallets",4,exact,1317,L475,"Wooden pallets lot 9",0.64938277006149,2,1,1,1601.27
+Q14,"wooden pallets",5,exact,1313,L471,"Wooden pallets lot 5",0.6430903673172,2,1,1,1601.27
+Q14,"wooden pallets",6,exact,1315,L473,"Wooden pallets lot 7",0.6373838186264,2,1,1,1601.27
+Q14,"wooden pallets",7,exact,1316,L474,"Wooden pallets lot 8",0.63633573055267,2,1,1,1601.27
+Q14,"wooden pallets",8,exact,1311,L469,"Wooden pallets lot 3",0.63209208058762,2,1,1,1601.27
+Q14,"wooden pallets",9,exact,1314,L472,"Wooden pallets lot 6",0.62007373571396,2,1,1,1601.27
+Q14,"wooden pallets",10,exact,1310,L468,"Wooden pallets lot 2",0.61689802307498,2,1,1,1601.27
+Q15,"polyester fabric rolls",1,exact,850,L08,"Polyester fabric roll surplus",0.72574710845947,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",2,exact,858,L16,"Polycotton fabric rolls",0.7195708155632,1,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",3,exact,859,L17,"Viscose fabric rolls",0.69558449413869,0,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",4,exact,1014,L172,"Polyester fabric rolls lot 8",0.69453853368759,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",5,exact,1011,L169,"Polyester fabric rolls lot 5",0.6896556019783,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",6,exact,1015,L173,"Polyester fabric rolls lot 9",0.68873965740204,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",7,exact,1016,L174,"Polyester fabric rolls lot 10",0.68471213074254,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",8,exact,1017,L175,"Polyester fabric rolls lot 11",0.67993183851648,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",9,exact,1007,L165,"Polyester fabric rolls lot 1",0.67563819885254,2,0.6,0.8,2081.65
+Q15,"polyester fabric rolls",10,exact,1018,L176,"Polyester fabric rolls lot 12",0.67400634288788,2,0.6,0.8,2081.65
+Q16,"denim remnants",1,exact,852,L10,"Indigo denim cutting remnants",0.76932924985886,2,1,1,1404.14
+Q16,"denim remnants",2,exact,1049,L207,"Indigo denim cutting remnants lot 5",0.70064349766711,2,1,1,1404.14
+Q16,"denim remnants",3,exact,1054,L212,"Indigo denim cutting remnants lot 10",0.69269909306174,2,1,1,1404.14
+Q16,"denim remnants",4,exact,1053,L211,"Indigo denim cutting remnants lot 9",0.68824815750122,2,1,1,1404.14
+Q16,"denim remnants",5,exact,1046,L204,"Indigo denim cutting remnants lot 2",0.68545518094836,2,1,1,1404.14
+Q16,"denim remnants",6,exact,1050,L208,"Indigo denim cutting remnants lot 6",0.68315094709396,2,1,1,1404.14
+Q16,"denim remnants",7,exact,1045,L203,"Indigo denim cutting remnants lot 1",0.68027790306342,2,1,1,1404.14
+Q16,"denim remnants",8,exact,1051,L209,"Indigo denim cutting remnants lot 7",0.67495556623009,2,1,1,1404.14
+Q16,"denim remnants",9,exact,1052,L210,"Indigo denim cutting remnants lot 8",0.67187821865082,2,1,1,1404.14
+Q16,"denim remnants",10,exact,1047,L205,"Indigo denim cutting remnants lot 3",0.66606062650681,2,1,1,1404.14
+Q17,"1000 kg PET flakes under 230 PKR",1,exact,1080,L238,"Clear PET bottle flakes lot 18",0.54927461752002,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",2,exact,1085,L243,"Clear PET bottle flakes lot 23",0.54922529761641,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",3,exact,1084,L242,"Clear PET bottle flakes lot 22",0.54167231668995,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",4,exact,1077,L235,"Clear PET bottle flakes lot 15",0.53954118018852,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",5,exact,1068,L226,"Clear PET bottle flakes lot 6",0.5357443051643,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",6,exact,1065,L223,"Clear PET bottle flakes lot 3",0.53472396524406,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",7,exact,1081,L239,"Clear PET bottle flakes lot 19",0.53424474392863,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",8,exact,1073,L231,"Clear PET bottle flakes lot 11",0.53335466782125,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",9,exact,1072,L230,"Clear PET bottle flakes lot 10",0.52826472948404,2,1,1,2772.74
+Q17,"1000 kg PET flakes under 230 PKR",10,exact,1076,L234,"Clear PET bottle flakes lot 14",0.52157944183595,2,1,1,2772.74
+Q18,"cotton yarn cones",1,exact,847,L05,"Cotton yarn leftover cones",0.7872785564446,2,1,1,1249.73
+Q18,"cotton yarn cones",2,exact,846,L04,"Cotton yarn cones 30s",0.76904612779617,2,1,1,1249.73
+Q18,"cotton yarn cones",3,exact,900,L58,"Cotton yarn 30s cones",0.76029285074153,2,1,1,1249.73
+Q18,"cotton yarn cones",4,exact,976,L134,"Cotton yarn cones lot 10",0.73871612548828,2,1,1,1249.73
+Q18,"cotton yarn cones",5,exact,973,L131,"Cotton yarn cones lot 7",0.7119038105011,2,1,1,1249.73
+Q18,"cotton yarn cones",6,exact,975,L133,"Cotton yarn cones lot 9",0.70929050445557,2,1,1,1249.73
+Q18,"cotton yarn cones",7,exact,971,L129,"Cotton yarn cones lot 5",0.70682273547785,2,1,1,1249.73
+Q18,"cotton yarn cones",8,exact,974,L132,"Cotton yarn cones lot 8",0.69363760948181,2,1,1,1249.73
+Q18,"cotton yarn cones",9,exact,972,L130,"Cotton yarn cones lot 6",0.68590378761292,2,1,1,1249.73
+Q18,"cotton yarn cones",10,exact,978,L136,"Cotton yarn cones lot 12",0.67919321780245,2,1,1,1249.73
+Q19,"corrugated cardboard sheets in Islamabad",1,exact,1168,L326,"Corrugated cardboard sheets lot 6",0.7553838041196,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",2,exact,1165,L323,"Corrugated cardboard sheets lot 3",0.75165344764868,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",3,exact,1166,L324,"Corrugated cardboard sheets lot 4",0.74968786539508,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",4,exact,1169,L327,"Corrugated cardboard sheets lot 7",0.74464912744468,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",5,exact,1163,L321,"Corrugated cardboard sheets lot 1",0.73521429300308,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",6,exact,1167,L325,"Corrugated cardboard sheets lot 5",0.73439091444016,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",7,exact,1170,L328,"Corrugated cardboard sheets lot 8",0.73383355140686,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",8,exact,1176,L334,"Corrugated cardboard sheets lot 14",0.73244069411997,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",9,exact,1164,L322,"Corrugated cardboard sheets lot 2",0.71886146068573,2,1,1,3326.35
+Q19,"corrugated cardboard sheets in Islamabad",10,exact,874,L32,"Unused corrugated carton sheets",0.65374368429184,2,1,1,3326.35
+Q20,"rubber scrap",1,exact,890,L48,"Natural rubber sheet scrap",0.61116250686869,2,1,1,3590.34
+Q20,"rubber scrap",2,exact,1295,L453,"Natural rubber sheet scrap lot 5",0.56212356316307,2,1,1,3590.34
+Q20,"rubber scrap",3,exact,1292,L450,"Natural rubber sheet scrap lot 2",0.55548446709103,2,1,1,3590.34
+Q20,"rubber scrap",4,exact,1299,L457,"Natural rubber sheet scrap lot 9",0.55095317656081,2,1,1,3590.34
+Q20,"rubber scrap",5,exact,1298,L456,"Natural rubber sheet scrap lot 8",0.54636141381494,2,1,1,3590.34
+Q20,"rubber scrap",6,exact,1291,L449,"Natural rubber sheet scrap lot 1",0.54254826649736,2,1,1,3590.34
+Q20,"rubber scrap",7,exact,1296,L454,"Natural rubber sheet scrap lot 6",0.54254668443839,2,1,1,3590.34
+Q20,"rubber scrap",8,exact,1300,L458,"Natural rubber sheet scrap lot 10",0.54105716454301,2,1,1,3590.34
+Q20,"rubber scrap",9,exact,891,L49,"Rubber crumb bags",0.53823046272306,2,1,1,3590.34
+Q20,"rubber scrap",10,exact,1297,L455,"Natural rubber sheet scrap lot 7",0.52378695919669,2,1,1,3590.34
+Q21,"copper wire scrap",1,semantic,883,L41,"Clean copper wire scrap",0.68414008617401,2,1,1,2095.3
+Q21,"copper wire scrap",2,semantic,1257,L415,"Clean copper wire scrap lot 9",0.67560255527496,2,1,1,2095.3
+Q21,"copper wire scrap",3,semantic,1258,L416,"Clean copper wire scrap lot 10",0.6714697676021,2,1,1,2095.3
+Q21,"copper wire scrap",4,semantic,1250,L408,"Clean copper wire scrap lot 2",0.65751957893372,2,1,1,2095.3
+Q21,"copper wire scrap",5,semantic,1256,L414,"Clean copper wire scrap lot 8",0.65133082866669,2,1,1,2095.3
+Q21,"copper wire scrap",6,semantic,1249,L407,"Clean copper wire scrap lot 1",0.64045902249461,2,1,1,2095.3
+Q21,"copper wire scrap",7,semantic,1255,L413,"Clean copper wire scrap lot 7",0.63896062141892,2,1,1,2095.3
+Q21,"copper wire scrap",8,semantic,1251,L409,"Clean copper wire scrap lot 3",0.63382144964806,2,1,1,2095.3
+Q21,"copper wire scrap",9,semantic,1252,L410,"Clean copper wire scrap lot 4",0.63055455684662,2,1,1,2095.3
+Q21,"copper wire scrap",10,semantic,1253,L411,"Clean copper wire scrap lot 5",0.62721538543701,2,1,1,2095.3
+Q22,"timber offcuts",1,exact,894,L52,"Kiln-dried timber offcuts",0.70382313155074,2,1,1,4593.29
+Q22,"timber offcuts",2,exact,1328,L486,"Kiln-dried timber offcuts lot 10",0.64010904074365,2,1,1,4593.29
+Q22,"timber offcuts",3,exact,1333,L491,"Kiln-dried timber offcuts lot 15",0.61543387174607,2,1,1,4593.29
+Q22,"timber offcuts",4,exact,1319,L477,"Kiln-dried timber offcuts lot 1",0.61136448383332,2,1,1,4593.29
+Q22,"timber offcuts",5,exact,1331,L489,"Kiln-dried timber offcuts lot 13",0.60790995406568,2,1,1,4593.29
+Q22,"timber offcuts",6,exact,1325,L483,"Kiln-dried timber offcuts lot 7",0.60725200176239,2,1,1,4593.29
+Q22,"timber offcuts",7,exact,1327,L485,"Kiln-dried timber offcuts lot 9",0.60463571548462,2,1,1,4593.29
+Q22,"timber offcuts",8,exact,1326,L484,"Kiln-dried timber offcuts lot 8",0.60448024299623,2,1,1,4593.29
+Q22,"timber offcuts",9,exact,1323,L481,"Kiln-dried timber offcuts lot 5",0.60075265169144,2,1,1,4593.29
+Q22,"timber offcuts",10,exact,1330,L488,"Kiln-dried timber offcuts lot 12",0.59734725952149,2,1,1,4593.29
+Q23,"surplus fabric rolls",1,semantic,850,L08,"Polyester fabric roll surplus",0.71421939134598,2,1,1,2103.54
+Q23,"surplus fabric rolls",2,semantic,914,L72,"Cotton greige fabric rolls lot 12",0.69499814510345,2,1,1,2103.54
+Q23,"surplus fabric rolls",3,semantic,856,L14,"Surplus cotton cloth rolls",0.69074487686157,2,1,1,2103.54
+Q23,"surplus fabric rolls",4,semantic,913,L71,"Cotton greige fabric rolls lot 11",0.68178602104741,2,1,1,2103.54
+Q23,"surplus fabric rolls",5,semantic,911,L69,"Cotton greige fabric rolls lot 9",0.67736619710922,2,1,1,2103.54
+Q23,"surplus fabric rolls",6,semantic,910,L68,"Cotton greige fabric rolls lot 8",0.67607929253106,2,1,1,2103.54
+Q23,"surplus fabric rolls",7,semantic,859,L17,"Viscose fabric rolls",0.67432995591581,1,1,1,2103.54
+Q23,"surplus fabric rolls",8,semantic,903,L61,"Cotton greige fabric rolls lot 1",0.67354329386096,2,1,1,2103.54
+Q23,"surplus fabric rolls",9,semantic,915,L73,"Cotton greige fabric rolls lot 13",0.67334932088852,2,1,1,2103.54
+Q23,"surplus fabric rolls",10,semantic,912,L70,"Cotton greige fabric rolls lot 10",0.66821501633942,2,1,1,2103.54
+Q24,"cheap cotton waste for recycling",1,semantic,993,L151,"Cotton cutting waste bales lot 15",0.62229490280151,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",2,semantic,998,L156,"Cotton cutting waste bales lot 20",0.61789095401764,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",3,semantic,983,L141,"Cotton cutting waste bales lot 5",0.60735237598419,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",4,semantic,988,L146,"Cotton cutting waste bales lot 10",0.59664664248506,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",5,semantic,848,L06,"Baled cotton cutting waste",0.59430842467446,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",6,semantic,990,L148,"Cotton cutting waste bales lot 12",0.59199321269989,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",7,semantic,997,L155,"Cotton cutting waste bales lot 19",0.58816627193488,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",8,semantic,980,L138,"Cotton cutting waste bales lot 2",0.58813222717451,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",9,semantic,989,L147,"Cotton cutting waste bales lot 11",0.58278461797329,2,1,1,2138.4
+Q24,"cheap cotton waste for recycling",10,semantic,987,L145,"Cotton cutting waste bales lot 9",0.5804972994624,2,1,1,2138.4
+Q25,"new cotton greige fabric",1,semantic,844,L02,"Cotton greige fabric surplus",0.72940051555634,2,1,1,2136.13
+Q25,"new cotton greige fabric",2,semantic,843,L01,"Cotton greige fabric rolls",0.62318281073468,2,1,1,2136.13
+Q25,"new cotton greige fabric",3,semantic,912,L70,"Cotton greige fabric rolls lot 10",0.58756779580501,2,1,1,2136.13
+Q25,"new cotton greige fabric",4,semantic,909,L67,"Cotton greige fabric rolls lot 7",0.58029725669043,2,1,1,2136.13
+Q25,"new cotton greige fabric",5,semantic,915,L73,"Cotton greige fabric rolls lot 13",0.5605376958847,2,1,1,2136.13
+Q25,"new cotton greige fabric",6,semantic,908,L66,"Cotton greige fabric rolls lot 6",0.54658254703387,1,1,1,2136.13
+Q25,"new cotton greige fabric",7,semantic,911,L69,"Cotton greige fabric rolls lot 9",0.54222589731216,1,1,1,2136.13
+Q25,"new cotton greige fabric",8,semantic,907,L65,"Cotton greige fabric rolls lot 5",0.53791719223056,1,1,1,2136.13
+Q25,"new cotton greige fabric",9,semantic,903,L61,"Cotton greige fabric rolls lot 1",0.53496059566971,2,1,1,2136.13
+Q25,"new cotton greige fabric",10,semantic,910,L68,"Cotton greige fabric rolls lot 8",0.53317454259547,1,1,1,2136.13
+Q26,"packaging paper",1,semantic,872,L30,"Kraft paper rolls",0.61476621715821,2,0.8,1,2060.7
+Q26,"packaging paper",2,semantic,873,L31,"Kraft paper sheets",0.6019091484655,2,0.8,1,2060.7
+Q26,"packaging paper",3,semantic,1146,L304,"Kraft paper rolls lot 10",0.57046020030975,2,0.8,1,2060.7
+Q26,"packaging paper",4,semantic,876,L34,"Office paper waste bales",0.56913951451418,1,0.8,1,2060.7
+Q26,"packaging paper",5,semantic,1138,L296,"Kraft paper rolls lot 2",0.56709846454272,2,0.8,1,2060.7
+Q26,"packaging paper",6,semantic,874,L32,"Unused corrugated carton sheets",0.55911982059479,1,0.8,1,2060.7
+Q26,"packaging paper",7,semantic,1154,L312,"Kraft paper sheets lot 2",0.55752444267273,2,0.8,1,2060.7
+Q26,"packaging paper",8,semantic,1140,L298,"Kraft paper rolls lot 4",0.55669685860295,2,0.8,1,2060.7
+Q26,"packaging paper",9,semantic,1143,L301,"Kraft paper rolls lot 7",0.5547502040863,2,0.8,1,2060.7
+Q26,"packaging paper",10,semantic,1145,L303,"Kraft paper rolls lot 9",0.55198952245775,2,0.8,1,2060.7
+Q27,"metal sheet offcuts",1,semantic,884,L42,"Mild steel sheet offcuts",0.66897602862263,2,1,1,2134.66
+Q27,"metal sheet offcuts",2,semantic,879,L37,"Stainless steel sheet offcuts",0.61096366578557,2,1,1,2134.66
+Q27,"metal sheet offcuts",3,semantic,881,L39,"Aluminium sheet offcuts",0.60521845755357,2,1,1,2134.66
+Q27,"metal sheet offcuts",4,semantic,1215,L373,"Mild steel sheet offcuts lot 1",0.60061421390687,2,1,1,2134.66
+Q27,"metal sheet offcuts",5,semantic,1224,L382,"Mild steel sheet offcuts lot 10",0.59409325193248,2,1,1,2134.66
+Q27,"metal sheet offcuts",6,semantic,1216,L374,"Mild steel sheet offcuts lot 2",0.58866056271431,2,1,1,2134.66
+Q27,"metal sheet offcuts",7,semantic,1220,L378,"Mild steel sheet offcuts lot 6",0.58508535712449,2,1,1,2134.66
+Q27,"metal sheet offcuts",8,semantic,1217,L375,"Mild steel sheet offcuts lot 3",0.58136635048791,2,1,1,2134.66
+Q27,"metal sheet offcuts",9,semantic,1223,L381,"Mild steel sheet offcuts lot 9",0.57941933992986,2,1,1,2134.66
+Q27,"metal sheet offcuts",10,semantic,1218,L376,"Mild steel sheet offcuts lot 4",0.57685509782166,2,1,1,2134.66
+Q28,"plastic regrind",1,semantic,1124,L282,"PP regrind feedstock lot 10",0.53139396105391,2,0.8,0.8,2685.5
+Q28,"plastic regrind",2,semantic,1120,L278,"PP regrind feedstock lot 6",0.52864691444356,2,0.8,0.8,2685.5
+Q28,"plastic regrind",3,semantic,1123,L281,"PP regrind feedstock lot 9",0.52808612585068,2,0.8,0.8,2685.5
+Q28,"plastic regrind",4,semantic,1119,L277,"PP regrind feedstock lot 5",0.51963746547699,2,0.8,0.8,2685.5
+Q28,"plastic regrind",5,semantic,869,L27,"Mixed plastic production scrap",0.50870302371401,0,0.8,0.8,2685.5
+Q28,"plastic regrind",6,semantic,1118,L276,"PP regrind feedstock lot 4",0.50590324401855,2,0.8,0.8,2685.5
+Q28,"plastic regrind",7,semantic,868,L26,"PP regrind pellets feedstock",0.50401270389557,2,0.8,0.8,2685.5
+Q28,"plastic regrind",8,semantic,1115,L273,"PP regrind feedstock lot 1",0.50052902099317,2,0.8,0.8,2685.5
+Q28,"plastic regrind",9,semantic,1117,L275,"PP regrind feedstock lot 3",0.49692258238792,2,0.8,0.8,2685.5
+Q28,"plastic regrind",10,semantic,1122,L280,"PP regrind feedstock lot 8",0.49521061835163,2,0.8,0.8,2685.5
+Q29,"100 kg leather offcuts in Sialkot",1,exact,1280,L438,"Chrome-tanned leather offcuts lot 16",0.66268626896307,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",2,exact,1270,L428,"Chrome-tanned leather offcuts lot 6",0.64047901147854,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",3,exact,1267,L425,"Chrome-tanned leather offcuts lot 3",0.64034108634697,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",4,exact,1268,L426,"Chrome-tanned leather offcuts lot 4",0.63477278326044,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",5,exact,1272,L430,"Chrome-tanned leather offcuts lot 8",0.63457407745278,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",6,exact,1269,L427,"Chrome-tanned leather offcuts lot 5",0.63260474010678,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",7,exact,1266,L424,"Chrome-tanned leather offcuts lot 2",0.62893561971955,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",8,exact,1265,L423,"Chrome-tanned leather offcuts lot 1",0.61953040244994,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",9,exact,1271,L429,"Chrome-tanned leather offcuts lot 7",0.61587278653708,2,1,1,2742.39
+Q29,"100 kg leather offcuts in Sialkot",10,exact,887,L45,"Chrome-tanned leather offcuts",0.44312528453764,2,1,1,2742.39
+Q30,"2000 kg cotton cutting waste",1,exact,998,L156,"Cotton cutting waste bales lot 20",0.59692496061325,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",2,exact,993,L151,"Cotton cutting waste bales lot 15",0.58865225315094,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",3,exact,997,L155,"Cotton cutting waste bales lot 19",0.58248422041441,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",4,exact,994,L152,"Cotton cutting waste bales lot 16",0.57749583855296,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",5,exact,986,L144,"Cotton cutting waste bales lot 8",0.55028712749481,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",6,exact,989,L147,"Cotton cutting waste bales lot 11",0.54723044948396,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",7,exact,848,L06,"Baled cotton cutting waste",0.54239862651842,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",8,exact,990,L148,"Cotton cutting waste bales lot 12",0.541348695755,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",9,exact,981,L139,"Cotton cutting waste bales lot 3",0.53744125366211,2,1,1,2594.25
+Q30,"2000 kg cotton cutting waste",10,exact,985,L143,"Cotton cutting waste bales lot 7",0.53421184216667,2,1,1,2594.25

@@ -6,6 +6,8 @@ use App\Http\Requests\MaterialRequirementRequest;
 use App\Models\BusinessProfile;
 use App\Models\MaterialCategory;
 use App\Models\MaterialRequirement;
+use App\Support\MaterialImageStore;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -26,7 +28,10 @@ class MaterialRequirementController extends Controller
 
         $requirementsQuery = MaterialRequirement::query()
             ->where('business_profile_id', $businessProfile->id)
-            ->with('materialCategory:id,name,parent_id');
+            ->with('materialCategory:id,name,parent_id')
+            ->withCount([
+                'materialMatches as matches_count' => fn ($query) => $query->presentable(),
+            ]);
 
         if ($search !== '') {
             $term = '%'.$search.'%';
@@ -88,18 +93,19 @@ class MaterialRequirementController extends Controller
         ]);
     }
 
-    public function store(MaterialRequirementRequest $request): RedirectResponse
+    public function store(MaterialRequirementRequest $request, MaterialImageStore $images): RedirectResponse
     {
         $this->authorize('create', MaterialRequirement::class);
 
         $businessProfile = $this->businessProfile($request);
-        $validated = $request->validated();
+        $validated = $this->requirementAttributes($request);
         $validated['business_profile_id'] = $businessProfile->id;
         $validated['status'] = $validated['status'] ?? 'active';
         $validated['country_code'] = $validated['country_code'] ?? 'PK';
         $validated['currency'] = $validated['currency'] ?? 'PKR';
 
         $requirement = MaterialRequirement::query()->create($validated);
+        $images->sync($requirement, $request, 'requirements');
 
         return redirect()
             ->route('requirements.show', $requirement)
@@ -111,6 +117,9 @@ class MaterialRequirementController extends Controller
         $this->authorizeOwnedRequirement($request, $materialRequirement, 'view');
 
         $materialRequirement->load('materialCategory:id,name,parent_id');
+        $materialRequirement->loadCount([
+            'materialMatches as matches_count' => fn ($query) => $query->presentable(),
+        ]);
 
         return Inertia::render('Requirements/Show', [
             'requirement' => $materialRequirement,
@@ -129,14 +138,15 @@ class MaterialRequirementController extends Controller
         ]);
     }
 
-    public function update(MaterialRequirementRequest $request, MaterialRequirement $materialRequirement): RedirectResponse
+    public function update(MaterialRequirementRequest $request, MaterialRequirement $materialRequirement, MaterialImageStore $images): RedirectResponse
     {
         $this->authorizeOwnedRequirement($request, $materialRequirement, 'update');
 
-        $validated = $request->validated();
+        $validated = $this->requirementAttributes($request);
         unset($validated['business_profile_id']);
 
         $materialRequirement->update($validated);
+        $images->sync($materialRequirement, $request, 'requirements');
 
         return redirect()
             ->route('requirements.show', $materialRequirement)
@@ -166,6 +176,23 @@ class MaterialRequirementController extends Controller
             ->with('success', 'Material requirement cancelled successfully.');
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    private function requirementAttributes(MaterialRequirementRequest $request): array
+    {
+        $validated = $request->validated();
+
+        unset(
+            $validated['featured_image'],
+            $validated['gallery_images'],
+            $validated['remove_featured_image'],
+            $validated['remove_gallery_images'],
+        );
+
+        return $validated;
+    }
+
     private function businessProfile(Request $request): BusinessProfile
     {
         $profile = $request->user()?->businessProfile;
@@ -188,7 +215,7 @@ class MaterialRequirementController extends Controller
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Collection<int, MaterialCategory>
+     * @return Collection<int, MaterialCategory>
      */
     private function categories()
     {
