@@ -2,7 +2,7 @@
 
 This is the living map of the project: current features, web and AI-service flows, and how the two sides connect. Keep this file accurate whenever the project changes.
 
-Last verified against the codebase: 2027-01-01. The live marketplace can be loaded with the 500 labelled search-evaluation listings. Gemini search extraction keeps stated product type in material. Offline search evaluation uses the same 500-listing synthetic dataset and `php artisan search:evaluate`. Reports keep the top 10 ranked results per query.
+Last verified against the codebase: 2027-01-01. Architecture diagrams live in `docs/architecture.md`. The live marketplace can be loaded with the 500 labelled search-evaluation listings. Gemini search extraction keeps stated product type in material. Offline search evaluation uses the same 500-listing synthetic dataset and `php artisan search:evaluate`. Reports keep the top 10 ranked results per query.
 
 ## What this project is
 
@@ -11,6 +11,7 @@ ReMat AI is a materials marketplace. Businesses list surplus materials, post wha
 - **Web (`web/`)**: Laravel + Inertia + React. Owns accounts, records, authorization, embedding persistence, search ranking, and matching.
 - **AI service (`ai-service/`)**: Local FastAPI process, typically `http://127.0.0.1:8001`. Turns text into MiniLM embeddings. It does not store listings, run matching, or talk to the database.
 - **Database**: PostgreSQL with pgvector. Listing and requirement embeddings are stored as `vector(384)`. Ranking uses the pgvector cosine distance operator `<=>`.
+- **Architecture diagrams**: [architecture.md](architecture.md) shows system context, containers, search flow, and matching flow.
 
 ```mermaid
 flowchart LR
@@ -181,6 +182,7 @@ Admins with the `admin` role can open `/admin` and see platform counts: users, b
 - **Search evaluation marketplace:** `php artisan db:seed --class=SearchEvaluationMarketplaceSeeder` replaces marketplace listings, requirements, matches, and non-admin users with the 500 labelled listings from `web/app/Support/SearchEvaluationDataset.php`. Admin users are kept. Ten city sellers are created (`seller.<city>.surplus@remat.example`, password `password` locally). Each listing is assigned to the seller for its city, embedded with MiniLM, and stored as an active marketplace record. The seeder does not create requirements. `php artisan search:evaluate` still hides marketplace listings inside a rolled-back transaction and inserts its own evaluation copies.
 - **Matching evaluation:** `php artisan matching:evaluate` builds isolated cotton-vs-steel records, runs matching, and prints Precision@1 / Precision@3. Records roll back unless `--keep` is passed.
 - **Search evaluation:** `php artisan search:evaluate` loads the labelled dataset in `web/app/Support/SearchEvaluationDataset.php` (500 listings across textiles, plastics, metals, paper, wood, leather, and rubber, plus 30 queries), hides marketplace listings for the duration of a rolled-back transaction, runs the existing search pipeline, and writes `docs/evaluation/search-evaluation-results.json`, `search-evaluation-results.csv`, and `search-evaluation-report.md`. Labels are assigned from listing fields with reviewable rules, not from search scores. Strict Precision@5 counts only label `2`. Inclusive Precision@5 counts labels `1` and `2`. If fewer than five results are returned, precision divides by the actual number returned. Empty queries are `n/a` and excluded from the macro-average. Reports keep only the top 10 ranked results per query. Usability testing is not claimed; see `docs/evaluation/usability-checklist.md`.
+- **Architecture:** `docs/architecture.md` holds the system context, container, search, and matching diagrams.
 - **Git:** agent instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursor/`, `.codex/`) are ignored and stay local.
 
 ## End-to-end marketplace flow
@@ -238,4 +240,5 @@ Search and matching rank written text with MiniLM + pgvector. Matching also reus
 | Matching config | `web/config/matching.php` |
 | AI service | `ai-service/app.py` |
 | Search/matching notes | `docs/matching.md` |
+| Architecture diagrams | `docs/architecture.md` |
 | This project path | `docs/project-path.md` |
